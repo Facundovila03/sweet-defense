@@ -1,7 +1,7 @@
-#Universidad de Buenos Aires, Facultad de Ingenieria.
-##Carrera: Ingenieria en Informatica
+# Universidad de Buenos Aires, Facultad de Ingenieria.
+## Carrera: Ingenieria en Informatica
 ----------
-### OOPs i did it again:
+### OOPs i did it again
 integrantes:
 - Maria Carolina Pizzul, Padrón: 113244
 - Facundo Vila, Padrón: 113308
