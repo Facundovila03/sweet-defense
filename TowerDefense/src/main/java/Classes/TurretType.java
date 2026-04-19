@@ -1,3 +1,5 @@
+package Classes;
+
 public enum TurretType {
     SIMPLE(50, 2.0, 1, 50),
     FAST(50, 1.5, 1, 75),

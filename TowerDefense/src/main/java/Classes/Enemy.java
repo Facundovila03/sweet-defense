@@ -1,3 +1,5 @@
+package Classes;
+
 public class Enemy extends Damageable {
     private final EnemyType type;
 

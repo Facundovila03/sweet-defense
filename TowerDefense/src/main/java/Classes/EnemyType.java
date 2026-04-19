@@ -1,3 +1,5 @@
+package Classes;
+
 public enum EnemyType {
     EASY(1, 1, 1.0, 10),
     MEDIUM(2, 2, 1.5, 20),

@@ -1,3 +1,5 @@
+package Classes;
+
 public class Damageable {
 
     private int health;
