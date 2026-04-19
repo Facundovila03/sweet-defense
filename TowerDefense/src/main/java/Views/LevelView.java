@@ -36,11 +36,14 @@ public class LevelView extends VBox {
     @FXML
     private Button backBtn;
 
+    private final MapView mapView;
+
     private final Runnable onBack;
 
     public LevelView(Game game, Runnable onBack) throws IOException {
         this.game = game;
         this.onBack = onBack;
+        this.mapView = new MapView(game.getLevel());
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/level.fxml"));
         fxmlLoader.setController(this);
         VBox root = fxmlLoader.load();
@@ -48,11 +51,12 @@ public class LevelView extends VBox {
     }
 
     private void updateGame() {
-        game.update();
+        game.update(MS_PER_FRAME / 1000.0);
 
         scoreLabel.setText("Score: " + game.getScore());
         moneyLabel.setText("Money: " + game.getMoney());
         levelLabel.setText("Level: " + game.getLevel());
+        mapView.update();
     }
 
     public void initialize() {
@@ -60,7 +64,8 @@ public class LevelView extends VBox {
         backBtn.setOnAction(event -> {
             onBack.run();
         });
-        
+
+        //? empiezo el timer
         this.updateLoop = new AnimationTimer() {
             static final long NANOSECONDS_PER_FRAME = MS_PER_FRAME * 1_000_000;
             long accumulatedNanos = 0;
@@ -82,6 +87,9 @@ public class LevelView extends VBox {
         };
         this.updateLoop.start();
 
+        //? agrego el mapa a la vista
+
+        map.getChildren().add(mapView);
     }
 
 }
