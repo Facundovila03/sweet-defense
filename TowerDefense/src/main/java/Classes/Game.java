@@ -1,30 +1,41 @@
 package Classes;
 
 public class Game {
-    private int level;
+    private Level level;
     private int money;
     public int score;
 
     public Game() {
-        this.level = 1;
+        this.level = new Level(LevelType.EASY);
         this.money = 100;
         this.score = 0;
     }
 
-    public void update() {
-        this.score++;
+    public void update(double dt) {
+        level.update(dt);
+//        this.score++;
     }
 
-    public int getLevel() {
+
+    public Level getLevel() {
         return level;
     }
 
-    public void setLevel(int level) {
-        if (level < 1 || level > 3) {
-            throw new IllegalArgumentException("Level");
+
+    public void setLevel(int dif) {
+        switch (dif) {
+            case 1:
+                this.level = new Level(LevelType.EASY);
+                break;
+            case 2:
+                this.level = new Level(LevelType.MEDIUM);
+                break;
+            case 3:
+                this.level = new Level(LevelType.HARD);
+                break;
+            default:
+                throw new IllegalArgumentException("game level must be between 1 and 3");
         }
-        this.level = level;
-        System.out.printf("el nivel del juego ahora es %d\n", this.level);
     }
 
     public int getMoney() {
