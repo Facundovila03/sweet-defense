@@ -1,9 +1,11 @@
+package Classes;
+
 public class Coordinates {
-    private int x;
-    private int y;
+    private double x;
+    private double y;
     private boolean outOfScope;
 
-    public Coordinates(int x, int y) {
+    public Coordinates(double x, double y) {
         this.x = x;
         this.y = y;
     }
@@ -17,11 +19,11 @@ public class Coordinates {
         this.y = newY;
     }
 
-    public int getX() {
+    public double getX() {
         return this.x;
     }
 
-    public int getY() {
+    public double getY() {
         return this.y;
     }
 
@@ -29,5 +31,17 @@ public class Coordinates {
         double dx = this.x - otro.getX();
         double dy = this.y - otro.getY();
         return Math.sqrt(dx * dx + dy * dy);
+    }
+
+    public Coordinates add(Coordinates otro) {
+        double newX = this.x + otro.getX();
+        double newY = this.y + otro.getY();
+        return new Coordinates(newX, newY);
+    }
+
+    public Coordinates add(double constant) {
+        double newX = this.x + constant;
+        double newY = this.y + constant;
+        return new Coordinates(newX, newY);
     }
 }

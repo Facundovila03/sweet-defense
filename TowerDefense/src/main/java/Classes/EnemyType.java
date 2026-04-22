@@ -1,7 +1,9 @@
+package Classes;
+
 public enum EnemyType {
-    EASY(1, 1, 1.0, 10),
-    MEDIUM(2, 2, 1.5, 20),
-    HARD(3, 3, 2.0, 30);
+    EASY(1, 1, 50.0, 10),
+    MEDIUM(2, 2, 75.0, 20),
+    HARD(3, 3, 100.0, 30);
 
     private final int damage;
     private final int health;
