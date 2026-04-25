@@ -7,7 +7,6 @@ public class Enemy extends Damageable {
     private final EnemyType type;
     private boolean reachedBase;
     private int currentWaypoint;
-
     public Coordinates position;
 
     public Enemy(EnemyType type) {
@@ -31,7 +30,7 @@ public class Enemy extends Damageable {
 
         var nextWaypoint = waypoints.get(currentWaypoint + 1);
         var distance = position.distance(nextWaypoint);
-        var advance = getSpeed() * dt;
+        var advance = getSpeed() * (dt / 1000.0);
 
         if (advance >= distance) {
             position = new Coordinates(nextWaypoint.getX(), nextWaypoint.getY());
@@ -39,7 +38,7 @@ public class Enemy extends Damageable {
             if (currentWaypoint >= waypoints.size() - 1) {
                 reachBase();
             }
-        } else {        // revisar cuenta!
+        } else {
             double dx = nextWaypoint.getX() - position.getX();
             double dy = nextWaypoint.getY() - position.getY();
             double nx = dx / distance;
