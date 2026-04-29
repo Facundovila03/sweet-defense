@@ -21,7 +21,6 @@ public class Enemy extends Damageable {
         this.move(dt, waypoints);
     }
 
-
     public void move(double dt, ArrayList<Coordinates> waypoints) {
         if (currentWaypoint >= waypoints.size() - 1) {
             reachBase();
@@ -47,15 +46,14 @@ public class Enemy extends Damageable {
         }
     }
 
-
     private void reachBase() {
         this.reachedBase = true;
         this.isAlive = false;
     }
 
-
     public boolean hasReachedBase() { return reachedBase; }
     public void setPosition(Coordinates newPos) { this.position = newPos; }
+    public int getCurrentWaypoint() { return currentWaypoint; }
     public EnemyType getType() { return type; }
     public int getDamage() { return type.getDamage(); }
     public double getSpeed() { return type.getSpeed(); }

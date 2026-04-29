@@ -39,20 +39,20 @@ public class Turret {
     }
 
     private Enemy findTarget(ArrayList<Enemy> enemies) {
-        Enemy closest = null;
-        double closestDistance = Double.MAX_VALUE; // max num que puede representar un double
+        Enemy mostAdvanced = null;
+        int highestWaypoint = -1;
 
-        for (Enemy e : enemies) {
-            if (!e.isAlive) continue;
-            if (e.position == null) continue;
+        for (Enemy enemy : enemies) {
+            if (!enemy.isAlive) continue;
+            if (enemy.position == null) continue;
 
-            double distance = position.distance(e.position);
-            if (distance <= getRange() && distance < closestDistance) {
-                closest = e;
-                closestDistance = distance;
+            double distance = position.distance(enemy.position);
+            if (distance <= getRange() && enemy.getCurrentWaypoint() > highestWaypoint) {
+                mostAdvanced = enemy;
+                highestWaypoint = enemy.getCurrentWaypoint();
             }
         }
-        return closest;
+        return mostAdvanced;
     }
 
     private Projectile createProjectile(Enemy target) {
