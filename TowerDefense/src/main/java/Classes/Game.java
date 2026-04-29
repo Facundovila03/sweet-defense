@@ -91,8 +91,6 @@ public class Game {
         return new Level(levelType, base, slots);
     }
 
-
-
     private ArrayList<Slot> createSlots(LevelType levelType) {  // despues definimos bien como inicializamos los slots en cada nivel
         ArrayList<Slot> slots = new ArrayList<>();
         if (levelType == LevelType.EASY) {
@@ -104,7 +102,6 @@ public class Game {
         }
         return slots;
     }
-
 
     public Level getLevel()       { return level; }
     public int getMoney()         { return money; }
