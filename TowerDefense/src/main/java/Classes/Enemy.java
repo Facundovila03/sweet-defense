@@ -3,78 +3,64 @@ package Classes;
 import java.util.ArrayList;
 
 public class Enemy extends Damageable {
+
     private final EnemyType type;
-
-    public boolean isAlive;
+    private boolean reachedBase;
     private int currentWaypoint;
-
     public Coordinates position;
 
     public Enemy(EnemyType type) {
         super(type.getHealth());
         this.type = type;
-        this.isAlive = true;
+        this.reachedBase = false;
     }
 
+
     public void update(double dt, ArrayList<Coordinates> waypoints) {
-        // supongo que aca tengo que ver si me golpearon o no?
+        if (!isAlive) return;
         this.move(dt, waypoints);
     }
 
     public void move(double dt, ArrayList<Coordinates> waypoints) {
         if (currentWaypoint >= waypoints.size() - 1) {
-            explotar();
+            reachBase();
             return;
         }
-        var nextWaypoint = waypoints.get(currentWaypoint + 1);
-        var distance = position.distance(nextWaypoint);
-        var avance = getSpeed() * dt;
 
-        if (avance >= distance) {
+        Coordinates nextWaypoint = waypoints.get(currentWaypoint + 1);
+        double distance = position.distance(nextWaypoint);
+        double advance = getSpeed() * (dt / 1000.0);
+
+        if (advance >= distance) {
             position = new Coordinates(nextWaypoint.getX(), nextWaypoint.getY());
             currentWaypoint++;
             if (currentWaypoint >= waypoints.size() - 1) {
-                explotar();
+                reachBase();
             }
         } else {
             double dx = nextWaypoint.getX() - position.getX();
             double dy = nextWaypoint.getY() - position.getY();
             double nx = dx / distance;
             double ny = dy / distance;
-            position = new Coordinates(
-                    position.getX() + nx * avance,
-                    position.getY() + ny * avance
-            );
+            position = new Coordinates(position.getX() + nx * advance, position.getY() + ny * advance);
         }
-
-
     }
 
-    public void explotar() {
-        //no se, hace daño
-        isAlive = false;
+    private void reachBase() {
+        this.reachedBase = true;
+        this.isAlive = false;
     }
 
-    public void setPosition(Coordinates newPos) {
-        this.position = newPos;
-    }
-
-    public EnemyType getType() {
-        return type;
-    }
-
-    public double getDamage() {
-        return type.getDamage();
-    }
-
-    public double getSpeed() {
-        return type.getSpeed();
-    }
-
-
-    public int getReward() {
-        return type.getReward();
-    }
+    public boolean hasReachedBase() { return reachedBase; }
+    public void setPosition(Coordinates newPos) { this.position = newPos; }
+    public int getCurrentWaypoint() { return currentWaypoint; }
+    public EnemyType getType() { return type; }
+    public int getDamage() { return type.getDamage(); }
+    public double getSpeed() { return type.getSpeed(); }
+    public int getReward() { return type.getReward(); }
 }
 
-// cumple KISS
+// saco isAlive pq la hereda del padre (damageable) --> la teniamos duplicada
+// agrego en su lugar un campo bool que nos permita saber si llego a base o no (el enemigo):
+//      - si es false murio por torreta --> debemos recibir la rempensa (monedas + puntos)
+//      - si es true llego a la base --> debemos recibir su danio :(

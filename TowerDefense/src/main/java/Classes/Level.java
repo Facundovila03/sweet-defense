@@ -4,43 +4,73 @@ import java.util.ArrayList;
 
 public class Level {
     private final LevelType type;
+    private double spawnTimer;  // cada cuanyto aparece un nuevo zombie
+    private int nextEnemy;  // indice del proximo enemigo que spawnee
 
-    private double timer;
+    private final ArrayList<Enemy> activeEnemies;
+    private final ArrayList<Slot> slots;
+    private final PlayerBase base;
 
-    private int nextEnemy;
-
-    private int currentWaypointX;
-
-    private ArrayList<Enemy> activeEnemies;
-
-    public Level(LevelType type) {
-        this.activeEnemies = new ArrayList<Enemy>();
+    public Level(LevelType type, PlayerBase base, ArrayList<Slot> slots) {
         this.type = type;
-        this.timer = 0.0;
+        this.base = base;
+        this.slots = slots;
+        this.activeEnemies = new ArrayList<>();
+        this.spawnTimer = 0.0;
     }
 
-    public ArrayList<Coordinates> getWaypoints() {
-        return type.getWaypoints(); // no le veo mucho sentido. conviene guardar aca los waypoints?
-    }
 
-    public ArrayList<Enemy> getActiveEnemies() {
-        return activeEnemies;
-    }
+    public ArrayList<Enemy> update(double dt) {
 
-    public void update(double dt) {
-        timer += dt;
-        if (timer >= type.timing) {
+        spawnTimer += dt;
+        if (spawnTimer >= type.timing) {
             if (nextEnemy < type.getEnemies().size()) {
-                var newEnemy = type.getEnemies().get(nextEnemy);
+                Enemy newEnemy = type.getEnemies().get(nextEnemy);
                 newEnemy.setPosition(type.getWaypoints().getFirst());
-                timer = 0.0;
+                spawnTimer = 0.0;
                 activeEnemies.add(newEnemy);
                 nextEnemy++;
             }
         }
-        for (Enemy e : activeEnemies) {
-            e.update(dt, type.getWaypoints());
+
+        for (Enemy enemy : activeEnemies) {
+            enemy.update(dt, type.getWaypoints());
         }
-        activeEnemies.removeIf(e -> !e.isAlive); // saco los que no estan
+
+        for (Enemy enemy : activeEnemies) {
+            if (enemy.hasReachedBase()) {
+                base.receiveDamage(enemy.getDamage());
+            }
+        }
+
+        for (Slot slot : slots) {
+            if (slot.isOccupied()) {
+                slot.getTurret().attack(dt, activeEnemies);
+            }
+        }
+
+        ArrayList<Enemy> killedByTurret = new ArrayList<>();
+        for (int i = activeEnemies.size() - 1; i >= 0; i--) {
+            Enemy enemy = activeEnemies.get(i);
+
+            if (!enemy.isAlive) {
+                if (!enemy.hasReachedBase()) {
+                    killedByTurret.add(enemy);
+                }
+                activeEnemies.remove(i);
+            }
+        }
+
+        return killedByTurret;
     }
+
+
+    public boolean isBaseDestroyed() { return !base.isAlive; }
+    public boolean isComplete() {
+        return nextEnemy >= type.getEnemies().size() && activeEnemies.isEmpty();
+    }
+    public ArrayList<Enemy> getActiveEnemies()   { return activeEnemies; }
+    public ArrayList<Slot> getSlots()            { return slots; }
+    public PlayerBase getBase()                  { return base; }
+    public ArrayList<Coordinates> getWaypoints() { return type.getWaypoints(); }    // lo dejo porque creo que no esta mal guardarlos aca...
 }
