@@ -34,6 +34,7 @@ public class Game {
 
     public void update(double dt) {
         if (state != GameState.IN_PROGRESS) return;
+
         ArrayList<Enemy> killed = level.update(dt); // para actualizar los enemigos muerts (solo por torretas asi reclamamos recompensas)
 
         for (Enemy enemy : killed) {
@@ -52,12 +53,12 @@ public class Game {
         }
     }
 
-    public boolean buyTurret(TurretType turret, Coordinates position) {
-        if (money < turret.getCost()) {
+    public boolean buyTurret(TurretType type, Slot slot) {
+        if (money < type.getCost()) {
             return false;
         }
-        money -= turret.getCost();
-        level.addTurret(new Turret(turret, position));
+        money -= type.getCost();
+        slot.installTurret(new Turret(type, slot.getPosition()));
         return true;
     }
 
@@ -86,8 +87,24 @@ public class Game {
     private Level createLevel(LevelType levelType) {
         Coordinates lastWaypoint = levelType.getWaypoints().getLast();
         PlayerBase base = new PlayerBase(10, lastWaypoint);
-        return new Level(levelType, base);
+        ArrayList<Slot> slots = createSlots(levelType);
+        return new Level(levelType, base, slots);
     }
+
+
+
+    private ArrayList<Slot> createSlots(LevelType levelType) {  // despues definimos bien como inicializamos los slots en cada nivel
+        ArrayList<Slot> slots = new ArrayList<>();
+        if (levelType == LevelType.EASY) {
+            slots.add(new Slot(new Coordinates(200, 200)));
+        } else if (levelType == LevelType.MEDIUM) {
+            slots.add(new Slot(new Coordinates(200, 200)));
+        } else if (levelType == LevelType.HARD) {
+            slots.add(new Slot(new Coordinates(200, 200)));
+        }
+        return slots;
+    }
+
 
     public Level getLevel()       { return level; }
     public int getMoney()         { return money; }

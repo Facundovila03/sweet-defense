@@ -8,14 +8,14 @@ public class Level {
     private int nextEnemy;  // indice del proximo enemigo que spawnee
 
     private final ArrayList<Enemy> activeEnemies;
-    private final ArrayList<Turret> turrets;
+    private final ArrayList<Slot> slots;
     private final PlayerBase base;
 
-    public Level(LevelType type, PlayerBase base) {
+    public Level(LevelType type, PlayerBase base, ArrayList<Slot> slots) {
         this.type = type;
         this.base = base;
+        this.slots = slots;
         this.activeEnemies = new ArrayList<>();
-        this.turrets = new ArrayList<>();
         this.spawnTimer = 0.0;
     }
 
@@ -43,8 +43,10 @@ public class Level {
             }
         }
 
-        for (Turret turret : turrets) {
-            turret.attack(dt, activeEnemies);
+        for (Slot slot : slots) {
+            if (slot.isOccupied()) {
+                slot.getTurret().attack(dt, activeEnemies);
+            }
         }
 
         ArrayList<Enemy> killedByTurret = new ArrayList<>();
@@ -63,16 +65,12 @@ public class Level {
     }
 
 
-    public void addTurret(Turret turret) { turrets.add(turret); }
-
     public boolean isBaseDestroyed() { return !base.isAlive; }
-
     public boolean isComplete() {
         return nextEnemy >= type.getEnemies().size() && activeEnemies.isEmpty();
     }
-
-    public ArrayList<Enemy> getActiveEnemies()  { return activeEnemies; }
-    public ArrayList<Turret> getTurrets()        { return turrets; }
+    public ArrayList<Enemy> getActiveEnemies()   { return activeEnemies; }
+    public ArrayList<Slot> getSlots()            { return slots; }
     public PlayerBase getBase()                  { return base; }
     public ArrayList<Coordinates> getWaypoints() { return type.getWaypoints(); }    // lo dejo porque creo que no esta mal guardarlos aca...
 }
