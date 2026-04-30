@@ -4,7 +4,6 @@ import Classes.Game;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Button;
-import javafx.scene.control.ComboBox;
 import javafx.scene.layout.VBox;
 
 import java.io.IOException;
@@ -15,7 +14,6 @@ public class MenuView extends VBox {
     @FXML
     private Button exitBtn;
     @FXML
-    private ComboBox<Integer> levelSelector;
 
     private final Runnable onPlay;
 
@@ -33,13 +31,7 @@ public class MenuView extends VBox {
 
     @FXML
     private void initialize() {
-        levelSelector.getItems().addAll(1, 2, 3);
-        levelSelector.setOnAction(event -> {
-            if (levelSelector.getValue() != null) {
-                game.setLevel(levelSelector.getValue());
-            }
-        });
-        playBtn.setOnAction(event -> {
+        playBtn.setOnAction(e -> {
             onPlay.run();
         });
         exitBtn.setOnAction(e -> {

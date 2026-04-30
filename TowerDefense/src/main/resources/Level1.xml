@@ -27,4 +27,5 @@
         <slot x="400" y="150"/>
         <slot x="600" y="300"/>
     </slots>
+    <money m="100"/>
 </level>

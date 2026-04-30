@@ -10,6 +10,7 @@ public class Slot {
         this.turret = null;
     }
 
+    //! polimorfismo
     public Slot(Coordinates position, Turret initialTurret) {   // entiendo que alguna torreta puede venir desde el xml, si no me acuerdo mal la consigna dice que nosotros elegimos (podemos poner torretas en el nivel mas facil y despues que el user se arregle solo)
         this.position = position;
         this.turret = initialTurret;
@@ -23,6 +24,11 @@ public class Slot {
         this.turret = newTurret;
     }
 
-    public Turret getTurret()          { return turret; }
-    public Coordinates getPosition()   { return position; }
+    public Turret getTurret() {
+        return turret;
+    }
+
+    public Coordinates getPosition() {
+        return position;
+    }
 }
