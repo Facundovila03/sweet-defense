@@ -19,7 +19,7 @@
         </CustomTag>
         <CustomTag>
           <option name="color" value="#FF8C00" />
-          <option name="type" value="todo" />
+          <option name="type" value="-&gt;" />
         </CustomTag>
         <CustomTag>
           <option name="color" value="#98C379" />

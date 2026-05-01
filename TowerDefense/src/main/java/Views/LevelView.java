@@ -1,6 +1,7 @@
 package Views;
 
 import Classes.Game;
+import Classes.TurretType;
 import javafx.animation.AnimationTimer;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -13,11 +14,17 @@ import javafx.scene.layout.VBox;
 import java.io.IOException;
 
 public class LevelView extends VBox {
+
     private final Game game;
+    private final Runnable onVictory;
+    private final Runnable onDefeat;
+    private final Runnable onTotalVictory;
+    private final Runnable onBack;
 
     private AnimationTimer updateLoop;
     private static final long MS_PER_FRAME = 16;
 
+    private TurretType selectedTurret;
     @FXML
     private Label scoreLabel;
 
@@ -38,12 +45,13 @@ public class LevelView extends VBox {
 
     private final MapView mapView;
 
-    private final Runnable onBack;
-
-    public LevelView(Game game, Runnable onBack) throws IOException {
+    public LevelView(Game game, Runnable onVictory, Runnable onDefeat, Runnable onTotalVictory, Runnable onBack) throws IOException {
         this.game = game;
+        this.onVictory = onVictory;
+        this.onDefeat = onDefeat;
+        this.onTotalVictory = onTotalVictory;
         this.onBack = onBack;
-        this.mapView = new MapView(game.getLevel());
+        this.mapView = new MapView(game.getLevel(), slot -> game.buyTurret(selectedTurret, slot));
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/level.fxml"));
         fxmlLoader.setController(this);
         VBox root = fxmlLoader.load();
@@ -55,17 +63,37 @@ public class LevelView extends VBox {
 
         scoreLabel.setText("Score: " + game.getScore());
         moneyLabel.setText("Money: " + game.getMoney());
-        levelLabel.setText("Level: " + game.getLevel());
+        levelLabel.setText("Level: " + game.getCurrentLevel());
         mapView.update();
+
+        if (game.getState() == Game.GameState.LEVEL_VICTORY) {
+            updateLoop.stop();
+            onVictory.run();
+        } else if (game.getState() == Game.GameState.DEFEAT) {
+            updateLoop.stop();
+            onDefeat.run();
+        } else if (game.getState() == Game.GameState.TOTAL_VICTORY) {
+            updateLoop.stop();
+            onTotalVictory.run();
+        }
     }
 
     public void initialize() {
-        levelLabel.textProperty().setValue("level " + game.getLevel());
+
+        //? lleno el shop
+        for (TurretType t : TurretType.values()) {
+            Button btn = new Button(t.name() + "\n$" + t.getCost());
+            btn.setOnAction(e -> selectedTurret = t);
+            shop.getChildren().add(btn);
+        }
+
+        levelLabel.textProperty().setValue("level " + game.getLevel().getLevelInt());
+
+        //-> boton de back temporario
         backBtn.setOnAction(event -> {
             onBack.run();
         });
 
-        //? empiezo el timer
         this.updateLoop = new AnimationTimer() {
             static final long NANOSECONDS_PER_FRAME = MS_PER_FRAME * 1_000_000;
             long accumulatedNanos = 0;
@@ -73,9 +101,7 @@ public class LevelView extends VBox {
 
             @Override
             public void handle(long now) {
-                if (last == 0) {
-                    last = now;
-                }
+                if (last == 0) last = now;
                 long dt = now - last;
                 last = now;
                 accumulatedNanos += dt;
@@ -87,9 +113,6 @@ public class LevelView extends VBox {
         };
         this.updateLoop.start();
 
-        //? agrego el mapa a la vista
-
         map.getChildren().add(mapView);
     }
-
 }
