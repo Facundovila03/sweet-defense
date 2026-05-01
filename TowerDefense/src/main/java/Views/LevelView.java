@@ -59,7 +59,7 @@ public class LevelView extends VBox {
     }
 
     private void updateGame() {
-        game.update(MS_PER_FRAME);
+        game.update(MS_PER_FRAME / 1000.0);
 
         scoreLabel.setText("Score: " + game.getScore());
         moneyLabel.setText("Money: " + game.getMoney());

@@ -14,13 +14,9 @@ public class Level {
 
     private final int levelInt;
 
-    private final ArrayList<Enemy> enemies;
-    private final ArrayList<Coordinates> waypoints;
-
     public Level(ArrayList<Coordinates> waypoints, ArrayList<Enemy> enemies, ArrayList<Slot> slots, PlayerBase base, int lvlInt) {
         this.base = base;
         this.slots = slots;
-        this.base = base;
         this.activeEnemies = new ArrayList<>();
         this.spawnTimer = 0.0;
         this.enemies = enemies;
@@ -87,10 +83,27 @@ public class Level {
         return Double.MAX_VALUE;
     }
 
-    public boolean isBaseDestroyed() { return !base.isAlive; }
-    public boolean isComplete() { return nextEnemy >= enemies.size() && activeEnemies.isEmpty(); }
-    public ArrayList<Enemy> getActiveEnemies() { return activeEnemies; }
-    public ArrayList<Slot> getSlots() { return slots; }
-    public PlayerBase getBase() { return base; }
-    public ArrayList<Coordinates> getWaypoints() { return waypoints; }
+    public boolean isBaseDestroyed() {
+        return !base.isAlive;
+    }
+
+    public boolean isComplete() {
+        return nextEnemy >= enemies.size() && activeEnemies.isEmpty();
+    }
+
+    public ArrayList<Enemy> getActiveEnemies() {
+        return activeEnemies;
+    }
+
+    public ArrayList<Slot> getSlots() {
+        return slots;
+    }
+
+    public PlayerBase getBase() {
+        return base;
+    }
+
+    public ArrayList<Coordinates> getWaypoints() {
+        return waypoints;
+    }
 }
