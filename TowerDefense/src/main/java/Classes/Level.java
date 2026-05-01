@@ -34,7 +34,7 @@ public class Level {
         if (spawnTimer >= getNextDelay()) {
             if (nextEnemy < enemies.size()) {
                 Enemy newEnemy = enemies.get(nextEnemy);
-                newEnemy.setPosition(waypoints.get(0));
+                newEnemy.setPosition(waypoints.getFirst());
                 spawnTimer = 0.0;
                 activeEnemies.add(newEnemy);
                 nextEnemy++;
