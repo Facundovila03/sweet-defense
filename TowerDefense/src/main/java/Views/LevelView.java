@@ -1,6 +1,7 @@
 package Views;
 
 import Classes.Game;
+import Classes.TurretType;
 import javafx.animation.AnimationTimer;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -18,6 +19,7 @@ public class LevelView extends VBox {
     private AnimationTimer updateLoop;
     private static final long MS_PER_FRAME = 16;
 
+    private TurretType selectedTurret;
     @FXML
     private Label scoreLabel;
 
@@ -43,7 +45,7 @@ public class LevelView extends VBox {
     public LevelView(Game game, Runnable onBack) throws IOException {
         this.game = game;
         this.onBack = onBack;
-        this.mapView = new MapView(game.getLevel());
+        this.mapView = new MapView(game.getLevel(), slot -> game.buyTurret(selectedTurret, slot));
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/level.fxml"));
         fxmlLoader.setController(this);
         VBox root = fxmlLoader.load();
@@ -60,7 +62,17 @@ public class LevelView extends VBox {
     }
 
     public void initialize() {
-        levelLabel.textProperty().setValue("level " + game.getLevel());
+
+        //? lleno el shop
+        for (TurretType t : TurretType.values()) {
+            Button btn = new Button(t.name() + "\n$" + t.getCost());
+            btn.setOnAction(e -> selectedTurret = t);
+            shop.getChildren().add(btn);
+        }
+
+        levelLabel.textProperty().setValue("level " + game.getLevel().getLevelInt());
+
+        //-> boton de back temporario
         backBtn.setOnAction(event -> {
             onBack.run();
         });
