@@ -4,23 +4,6 @@ import Classes.Enemy;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 
-/*
-public class EnemyView extends Rectangle {
-    private final Enemy enemy;
-
-    public EnemyView(Enemy enemy) {
-        super(60, 60);
-        this.enemy = enemy;
-        this.setFill(Color.rgb(112, 82, 2));
-    }
-
-    public void update() {
-        this.setX(enemy.position.getX() - getWidth() / 2);
-        this.setY(enemy.position.getY() - getWidth() / 2);
-    }
-}
- */
-
 public class EnemyView extends ImageView {
     private final Enemy enemy;
 
@@ -51,9 +34,13 @@ public class EnemyView extends ImageView {
         this.setPreserveRatio(true);
     }
 
+    public Enemy getEnemy() {
+        return enemy;
+    }
+
     public void update() {
-        this.setX(enemy.position.getX() - getFitWidth() / 2);
-        this.setY(enemy.position.getY() - getFitHeight() / 2);
+        this.setX(enemy.getPosition().getX() - getFitWidth() / 2);
+        this.setY(enemy.getPosition().getY() - getFitHeight() / 2);
     }
 }
 

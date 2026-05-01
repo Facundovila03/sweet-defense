@@ -2,25 +2,29 @@ package Classes;
 
 public class Projectile {
 
-    private static final double GAME_WIDTH  = 800;
+    private static final double GAME_WIDTH = 800;
     private static final double GAME_HEIGHT = 600;
     private static final double HIT_RADIUS = 20.0;  // radio: si el enemigo esta mas cerca que hit_rad --> proyectil impacta (falta definir bien el numero pero si son 60x60 creo que 20 esta bien)
     private static final double SPEED = 5.0;
 
-    public Coordinates position;
+    private Coordinates position;
     public Enemy target;
-    public int color;              // @facu esto es una asignacion para la vista, segun el color la vista sabe que danio y speed tiene la bala, los colores van de 0 a 1 las torretas potentes tienen color (1) != al de las otras...
+    public int color;           // @facu esto es una asignacion para la vista, segun el color la vista sabe que danio y speed tiene la bala, los colores van de 0 a 1 las torretas potentes tienen color (1) != al de las otras...
 
-    private boolean active;        // false = ya impactó o salio del mapa
+    private boolean active;        // false = ya impacto o salio del mapa
     private final int damage;      // danio que aplica al impactar
 
 
     public Projectile(Coordinates startPosition, Enemy target, int damage, int color) {
         this.position = startPosition;
-        this.target   = target;
-        this.damage   = damage;
-        this.color    = color;
-        this.active   = true;
+        this.target = target;
+        this.damage = damage;
+        this.color = color;
+        this.active = true;
+    }
+
+    public int getColor() {
+        return color;
     }
 
 
@@ -33,7 +37,7 @@ public class Projectile {
         }
 
         // calculo direccion del enemigo al que tiene que impactar la bala:
-        Coordinates targetPos = target.position;
+        Coordinates targetPos = target.getPosition();
         if (targetPos == null) {
             active = false;
             return;
@@ -60,7 +64,15 @@ public class Projectile {
         }
     }
 
-    public boolean isActive() { return active; }
+    public Coordinates getPosition() {
+        return position;
+    }
 
-    public int getDamage() { return damage; }
+    public boolean isActive() {
+        return active;
+    }
+
+    public int getDamage() {
+        return damage;
+    }
 }
