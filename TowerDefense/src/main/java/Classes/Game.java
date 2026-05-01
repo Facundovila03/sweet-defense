@@ -62,9 +62,6 @@ public class Game {
         return true;
     }
 
-    // aca te vole setLevel - despues borramos este comentario, lo dejo por si queremos probar algo despues, no lo revise mucho:
-
-
     public void setLevel(int dif) {
         LevelType levelType = switch (dif) {
             case 1 -> LevelType.EASY;
@@ -87,12 +84,11 @@ public class Game {
     private Level createLevel(LevelType levelType) {
         int numLevel = levelType.getNumLevel();
         try {
-            return LevelLoader.load("Level" + DEBUG_START_LEVEL + ".xml");
+            return LevelLoader.load("Level" + numLevel + ".xml");
         } catch (Exception e) {
             System.out.println("ERROR cargando nivel: " + e.getMessage());
             e.printStackTrace();
             throw new RuntimeException("Error cargando el nivel: " + e.getMessage());
-
         }
     }
 
@@ -111,20 +107,14 @@ public class Game {
     public Level getLevel() {
         return level;
     }
-
     public int getMoney() {
         return money;
     }
-
     public int getScore() {
         return score;
     }
-
     public GameState getState() {
         return state;
     }
-
-    public int getCurrentLevel() {
-        return currentLevelIndex + 1;
-    } // este lo vamos a usar para la vista mas que nada pero si no sirve lo sacamos
+    public int getCurrentLevel() { return currentLevelIndex + 1; } // este lo vamos a usar para la vista mas que nada pero si no sirve lo sacamos
 }
