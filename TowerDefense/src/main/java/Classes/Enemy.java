@@ -9,12 +9,18 @@ public class Enemy extends Damageable {
     private int currentWaypoint;
     public Coordinates position;
 
-    public Enemy(EnemyType type) {
+    private final double delay;
+
+    public Enemy(EnemyType type, double delay) {
         super(type.getHealth());
         this.type = type;
         this.reachedBase = false;
+        this.delay = delay;
     }
 
+    public double getDelay() {
+        return this.delay;
+    }
 
     public void update(double dt, ArrayList<Coordinates> waypoints) {
         if (!isAlive) return;
@@ -29,7 +35,7 @@ public class Enemy extends Damageable {
 
         Coordinates nextWaypoint = waypoints.get(currentWaypoint + 1);
         double distance = position.distance(nextWaypoint);
-        double advance = getSpeed() * (dt / 1000.0);
+        double advance = getSpeed() * dt; // ya viene en segundos
 
         if (advance >= distance) {
             position = new Coordinates(nextWaypoint.getX(), nextWaypoint.getY());
@@ -51,13 +57,33 @@ public class Enemy extends Damageable {
         this.isAlive = false;
     }
 
-    public boolean hasReachedBase() { return reachedBase; }
-    public void setPosition(Coordinates newPos) { this.position = newPos; }
-    public int getCurrentWaypoint() { return currentWaypoint; }
-    public EnemyType getType() { return type; }
-    public int getDamage() { return type.getDamage(); }
-    public double getSpeed() { return type.getSpeed(); }
-    public int getReward() { return type.getReward(); }
+    public boolean hasReachedBase() {
+        return reachedBase;
+    }
+
+    public void setPosition(Coordinates newPos) {
+        this.position = newPos;
+    }
+
+    public int getCurrentWaypoint() {
+        return currentWaypoint;
+    }
+
+    public EnemyType getType() {
+        return type;
+    }
+
+    public int getDamage() {
+        return type.getDamage();
+    }
+
+    public double getSpeed() {
+        return type.getSpeed();
+    }
+
+    public int getReward() {
+        return type.getReward();
+    }
 }
 
 // saco isAlive pq la hereda del padre (damageable) --> la teniamos duplicada

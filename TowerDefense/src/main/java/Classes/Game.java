@@ -3,7 +3,7 @@ package Classes;
 import java.util.ArrayList;
 
 public class Game {
-
+    private static final int DEBUG_START_LEVEL = 3;
     private static final LevelType[] LEVEL_ORDER = {    // en principio dejo 3, mas adelnate agregamos superhard de ultima
             LevelType.EASY,
             LevelType.MEDIUM,
@@ -63,20 +63,20 @@ public class Game {
     }
 
     // aca te vole setLevel - despues borramos este comentario, lo dejo por si queremos probar algo despues, no lo revise mucho:
-    /**
-     *    public void setLevel(int dif) {
-     *         LevelType levelType = switch (dif) {
-     *             case 1 -> LevelType.EASY;
-     *             case 2 -> LevelType.MEDIUM;
-     *             case 3 -> LevelType.HARD;
-     *             default -> throw new IllegalArgumentException("El nivel debe ser entre 1 y 3");
-     *         };
-     *         this.level = createLevel(levelType);
-     *         this.money = 100;
-     *         this.score = 0;
-     *         this.state = GameState.PLAYING;
-     *     }
-     */
+
+
+    public void setLevel(int dif) {
+        LevelType levelType = switch (dif) {
+            case 1 -> LevelType.EASY;
+            case 2 -> LevelType.MEDIUM;
+            case 3 -> LevelType.HARD;
+            default -> throw new IllegalArgumentException("El nivel debe ser entre 1 y 3");
+        };
+        this.level = createLevel(levelType);
+        this.money = 100;
+        this.score = 0;
+        this.state = GameState.IN_PROGRESS;
+    }
 
     public void advanceLevel() {
         currentLevelIndex++;
@@ -85,10 +85,15 @@ public class Game {
     }
 
     private Level createLevel(LevelType levelType) {
-        Coordinates lastWaypoint = levelType.getWaypoints().getLast();
-        PlayerBase base = new PlayerBase(10, lastWaypoint);
-        ArrayList<Slot> slots = createSlots(levelType);
-        return new Level(levelType, base, slots);
+        int numLevel = levelType.getNumLevel();
+        try {
+            return LevelLoader.load("Level" + DEBUG_START_LEVEL + ".xml");
+        } catch (Exception e) {
+            System.out.println("ERROR cargando nivel: " + e.getMessage());
+            e.printStackTrace();
+            throw new RuntimeException("Error cargando el nivel: " + e.getMessage());
+
+        }
     }
 
     private ArrayList<Slot> createSlots(LevelType levelType) {  // despues definimos bien como inicializamos los slots en cada nivel
@@ -103,9 +108,23 @@ public class Game {
         return slots;
     }
 
-    public Level getLevel()       { return level; }
-    public int getMoney()         { return money; }
-    public int getScore()         { return score; }
-    public GameState getState()   { return state; }
-    public int getCurrentLevel()  { return currentLevelIndex + 1; } // este lo vamos a usar para la vista mas que nada pero si no sirve lo sacamos
+    public Level getLevel() {
+        return level;
+    }
+
+    public int getMoney() {
+        return money;
+    }
+
+    public int getScore() {
+        return score;
+    }
+
+    public GameState getState() {
+        return state;
+    }
+
+    public int getCurrentLevel() {
+        return currentLevelIndex + 1;
+    } // este lo vamos a usar para la vista mas que nada pero si no sirve lo sacamos
 }
