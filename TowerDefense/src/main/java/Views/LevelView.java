@@ -14,7 +14,12 @@ import javafx.scene.layout.VBox;
 import java.io.IOException;
 
 public class LevelView extends VBox {
+
     private final Game game;
+    private final Runnable onVictory;
+    private final Runnable onDefeat;
+    private final Runnable onTotalVictory;
+    private final Runnable onBack;
 
     private AnimationTimer updateLoop;
     private static final long MS_PER_FRAME = 16;
@@ -40,10 +45,11 @@ public class LevelView extends VBox {
 
     private final MapView mapView;
 
-    private final Runnable onBack;
-
-    public LevelView(Game game, Runnable onBack) throws IOException {
+    public LevelView(Game game, Runnable onVictory, Runnable onDefeat, Runnable onTotalVictory, Runnable onBack) throws IOException {
         this.game = game;
+        this.onVictory = onVictory;
+        this.onDefeat = onDefeat;
+        this.onTotalVictory = onTotalVictory;
         this.onBack = onBack;
         this.mapView = new MapView(game.getLevel(), slot -> game.buyTurret(selectedTurret, slot));
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/level.fxml"));
@@ -53,12 +59,23 @@ public class LevelView extends VBox {
     }
 
     private void updateGame() {
-        game.update(MS_PER_FRAME / 1000.0);
+        game.update(MS_PER_FRAME);
 
         scoreLabel.setText("Score: " + game.getScore());
         moneyLabel.setText("Money: " + game.getMoney());
-        levelLabel.setText("Level: " + game.getLevel());
+        levelLabel.setText("Level: " + game.getCurrentLevel());
         mapView.update();
+
+        if (game.getState() == Game.GameState.LEVEL_VICTORY) {
+            updateLoop.stop();
+            onVictory.run();
+        } else if (game.getState() == Game.GameState.DEFEAT) {
+            updateLoop.stop();
+            onDefeat.run();
+        } else if (game.getState() == Game.GameState.TOTAL_VICTORY) {
+            updateLoop.stop();
+            onTotalVictory.run();
+        }
     }
 
     public void initialize() {
@@ -77,7 +94,6 @@ public class LevelView extends VBox {
             onBack.run();
         });
 
-        //? empiezo el timer
         this.updateLoop = new AnimationTimer() {
             static final long NANOSECONDS_PER_FRAME = MS_PER_FRAME * 1_000_000;
             long accumulatedNanos = 0;
@@ -85,9 +101,7 @@ public class LevelView extends VBox {
 
             @Override
             public void handle(long now) {
-                if (last == 0) {
-                    last = now;
-                }
+                if (last == 0) last = now;
                 long dt = now - last;
                 last = now;
                 accumulatedNanos += dt;
@@ -99,9 +113,6 @@ public class LevelView extends VBox {
         };
         this.updateLoop.start();
 
-        //? agrego el mapa a la vista
-
         map.getChildren().add(mapView);
     }
-
 }
