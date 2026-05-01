@@ -3,6 +3,7 @@ package Views;
 import Classes.Coordinates;
 import Classes.Enemy;
 import Classes.Level;
+import Classes.Slot;
 import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Polyline;
@@ -20,12 +21,18 @@ public class MapView extends Pane {
     public MapView(Level level) {
         this.level = level;
         this.setPrefSize(800, 430);
-        this.enemiesOnScreen = new ArrayList<EnemyView>();
+        this.enemiesOnScreen = new ArrayList<>();
         double[] doubleCoordinates = toDoubleArray(level.getWaypoints());
         this.path = new Polyline(doubleCoordinates);
-        this.getChildren().addAll(path);
+        this.getChildren().add(path);
+        loadSlots();
     }
 
+    private void loadSlots() {
+        for (Slot s : this.level.getSlots()) {
+            getChildren().add(new SlotView(s));
+        }
+    }
 
     private double[] toDoubleArray(ArrayList<Coordinates> waypoints) {
         double[] res = new double[waypoints.size() * 2];
