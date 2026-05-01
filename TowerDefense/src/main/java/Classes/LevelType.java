@@ -56,16 +56,20 @@ public enum LevelType {
         return res;
     }
 
+    public int getNumLevel() {
+        return numLevel;
+    }
+
     private static ArrayList<Enemy> createEnemies(int level) {
         var res = new ArrayList<Enemy>();
         for (int i = 0; i < level + 6; i++) {
-            res.add(new Enemy(EnemyType.EASY));
+            res.add(new Enemy(EnemyType.EASY, 2.0));
         }
         for (int i = 0; i < level + 3; i++) {
-            res.add(new Enemy(EnemyType.MEDIUM));
+            res.add(new Enemy(EnemyType.MEDIUM, 2.0));
         }
         for (int i = 0; i < level + 2; i++) {
-            res.add(new Enemy(EnemyType.HARD));
+            res.add(new Enemy(EnemyType.HARD, 2.0));
         }
         return res;
     }

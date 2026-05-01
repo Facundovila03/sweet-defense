@@ -61,8 +61,7 @@ public class MapView extends Pane {
 
     public void initializePath() {
         path.setStroke(Color.SADDLEBROWN);
-        path.setStrokeWidth(40);
+        path.setStrokeWidth(100);
         path.setFill(Color.TRANSPARENT);
-
     }
 }

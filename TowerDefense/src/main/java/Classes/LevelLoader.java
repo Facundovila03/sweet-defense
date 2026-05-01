@@ -1,0 +1,60 @@
+package Classes;
+
+import org.w3c.dom.Element;
+import org.w3c.dom.NodeList;
+
+import javax.xml.parsers.DocumentBuilder;
+import javax.xml.parsers.DocumentBuilderFactory;
+import java.util.ArrayList;
+
+public class LevelLoader {
+
+    public static Level load(String filename) throws Exception {
+
+        // abrir archivo
+        var input = Level.class.getResourceAsStream("/" + filename);
+        if (input == null) throw new Exception("No se encontro el archivo: " + filename);
+
+        //parseo el xml con DOM
+        DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
+        DocumentBuilder builder = factory.newDocumentBuilder();
+        var doc = builder.parse(input);
+        doc.getDocumentElement().normalize();
+        Element root = doc.getDocumentElement();
+
+        int money = Integer.parseInt(root.getAttribute("money")); // traigo la plata del xml
+
+        //? lista de waypoints
+        var waypoints = new ArrayList<Coordinates>();
+        NodeList waypointNodes = doc.getElementsByTagName("waypoint");
+        for (int i = 0; i < waypointNodes.getLength(); i++) {
+            Element e = (Element) waypointNodes.item(i);
+            double x = Double.parseDouble(e.getAttribute("x"));
+            double y = Double.parseDouble(e.getAttribute("y"));
+            waypoints.add(new Coordinates(x, y));
+        }
+
+        //? Lsita de enemigos
+        var enemies = new ArrayList<Enemy>();
+        NodeList enemiesNodes = doc.getElementsByTagName("enemy");
+        for (int i = 0; i < enemiesNodes.getLength(); i++) {
+            Element e = (Element) enemiesNodes.item(i);
+            EnemyType type = EnemyType.valueOf(e.getAttribute("type"));
+            double delay = Double.parseDouble(e.getAttribute("delay"));
+            enemies.add(new Enemy(type, delay));
+        }
+
+        //? Lista de slots disponibles
+        var slots = new ArrayList<Slot>();
+        NodeList slotsNodes = doc.getElementsByTagName("slot");
+        for (int i = 0; i < slotsNodes.getLength(); i++) {
+            Element e = (Element) slotsNodes.item(i);
+            double posX = Double.parseDouble(e.getAttribute("x"));
+            double posY = Double.parseDouble(e.getAttribute("y"));
+            var coord = new Coordinates(posX, posY);
+            slots.add(new Slot(coord));
+        }
+        PlayerBase base = new PlayerBase(10, waypoints.getLast());
+        return new Level(waypoints, enemies, slots, base);
+    }
+}
