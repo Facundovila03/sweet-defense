@@ -16,6 +16,9 @@ public class Turret {
         this.timeSinceLastShot = getBulletRate();
     }
 
+    public Coordinates getPosition() {
+        return position;
+    }
 
     public void attack(double dt, ArrayList<Enemy> enemies) {
 
@@ -44,9 +47,9 @@ public class Turret {
 
         for (Enemy enemy : enemies) {
             if (!enemy.isAlive) continue;
-            if (enemy.position == null) continue;
+            if (enemy.getPosition() == null) continue;
 
-            double distance = position.distance(enemy.position);
+            double distance = position.distance(enemy.getPosition());
             if (distance <= getRange() && enemy.getCurrentWaypoint() > highestWaypoint) {
                 mostAdvanced = enemy;
                 highestWaypoint = enemy.getCurrentWaypoint();
@@ -63,10 +66,27 @@ public class Turret {
         }
     }
 
-    public TurretType getType()                   { return type; }
-    public int getRange()                         { return type.getRange(); }
-    public int getBulletRate()                    { return type.getBulletRate(); }
-    public int getDamage()                        { return type.getDamage(); }
-    public int getCost()                          { return type.getCost(); }
-    public ArrayList<Projectile> getProjectiles() { return projectiles; }
+    public int getRange() {
+        return type.getRange();
+    }
+
+    public double getBulletRate() {
+        return type.getBulletRate();
+    }
+
+    public int getDamage() {
+        return type.getDamage();
+    }
+
+    public int getCost() {
+        return type.getCost();
+    }
+
+    public int getSprite() {
+        return type.getSprite();
+    }
+
+    public ArrayList<Projectile> getProjectiles() {
+        return projectiles;
+    }
 }
