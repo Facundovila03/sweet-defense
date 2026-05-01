@@ -1,8 +1,6 @@
 package Views;
 
 import Classes.Enemy;
-//import javafx.scene.paint.Color;
-//import javafx.scene.shape.Rectangle;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 
@@ -34,15 +32,15 @@ public class EnemyView extends ImageView {
 
         switch (enemy.getType()) {
             case EASY: // marron
-                spritePath = "/hormiga_marron.png";
+                spritePath = "/assets/hormiga_marron.png";
                 size = 45;
                 break;
             case HARD: // roja
-                spritePath = "/hormiga_roja.png";
+                spritePath = "/assets/hormiga_roja.png";
                 size = 55;
                 break;
             default: // MEDIUM
-                spritePath = "/hormiga_negra.png";
+                spritePath = "/assets/hormiga_negra.png";
                 size = 50;
                 break;
         }
