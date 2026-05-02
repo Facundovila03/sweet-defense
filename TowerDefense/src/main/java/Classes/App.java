@@ -1,6 +1,9 @@
 package Classes;
 
-import Views.*;
+import Views.DefeatView;
+import Views.LevelView;
+import Views.MenuView;
+import Views.VictoryView;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.scene.Group;
@@ -11,21 +14,24 @@ import javafx.stage.Stage;
 import java.io.IOException;
 
 public class App extends Application {
+    private Stage stage;
+    private Game game;
 
     @Override
     public void start(Stage stage) throws IOException {
+        this.stage = stage;
+        this.game = new Game();
         try {
-            Game game = new Game();
-            showMenu(stage, game);
+            showMenu();
         } catch (Exception e) {
             showError(e);
         }
     }
 
-    public void showMenu(Stage stage, Game game) throws IOException {
+    public void showMenu() throws IOException {
         Runnable onPlay = () -> {
             try {
-                showLevel(stage, game);
+                showLevel();
             } catch (IOException e) {
                 showError(e);
             }
@@ -37,7 +43,7 @@ public class App extends Application {
         stage.show();
     }
 
-    private void showLevel(Stage stage, Game game) throws IOException {
+    private void showLevel() throws IOException {
         Runnable onVictory = () -> {
             try {
                 showVictory(stage, game);
@@ -45,13 +51,21 @@ public class App extends Application {
                 showError(e);
             }
         };
+        Runnable onBack = () -> {
+            try {
+                showVictory(stage, game);
+            } catch (IOException e) {
+                showError(e);
+            }
+        };
+        LevelView l = new LevelView(game, onVictory,
+                this::showDefeat,
+                this::showTotalVictory,
+                onBack
+        );
 
-        Runnable onDefeat = () -> showDefeat(stage);
 
-        Runnable onTotalVictory = () -> showTotalVictory(stage, game);
-
-//        Runnable onBack = () -> showVictory(stage, game);
-        LevelView l = new LevelView(game, onVictory, onDefeat, onTotalVictory);
+//        LevelView l = new LevelView(game, onVictory, onDefeat, onTotalVictory, onBack);
         stage.setTitle("Tower Defender - Level " + game.getCurrentLevel());
         stage.getScene().setRoot(new Group(l));
     }
@@ -62,7 +76,7 @@ public class App extends Application {
 
         Runnable onContinue = () -> {
             try {
-                showLevel(stage, game);
+                showLevel();
             } catch (IOException e) {
                 showError(e);
             }
@@ -71,10 +85,10 @@ public class App extends Application {
         stage.getScene().setRoot(new Group(v));
     }
 
-    private void showDefeat(Stage stage) {
+    private void showDefeat() {
         Runnable onBackToMenu = () -> {
             try {
-                showMenu(stage, new Game());
+                showMenu();
             } catch (IOException e) {
                 showError(e);
             }
@@ -83,16 +97,22 @@ public class App extends Application {
         stage.getScene().setRoot(new Group(d));
     }
 
-    private void showTotalVictory(Stage stage, Game game) {
-        Runnable onBackToMenu = () -> {
+    private void showTotalVictory() {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle("Ganaste");
+        alert.setHeaderText("Felicitaciones!");
+        alert.getDialogPane().setStyle("-fx-background-color: #d88282;");
+        alert.getDialogPane().lookup(".content.label").setStyle("-fx-text-fill: #df8989; -fx-font-size: 18px;");
+        alert.setOnHidden(_ -> {
             try {
-                showMenu(stage, new Game());
+
+                showMenu();
+
             } catch (IOException e) {
-                throw new RuntimeException(e);
+                showError(e);
             }
-        };
-        TotalVictoryView tv = new TotalVictoryView(onBackToMenu);
-        stage.getScene().setRoot(new Group(tv));
+        });
+        alert.show();
     }
 
     private void showError(Exception e) {

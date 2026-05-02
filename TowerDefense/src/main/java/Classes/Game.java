@@ -86,8 +86,16 @@ public class Game {
         return score;
     }
 
-    public GameState getState() {
-        return state;
+    public boolean isLevelWon() {
+        return state == GameState.LEVEL_VICTORY;
+    }
+
+    public boolean isDefeated() {
+        return state == GameState.DEFEAT;
+    }
+
+    public boolean isTotalVictory() {
+        return state == GameState.TOTAL_VICTORY;
     }
 
     public int getCurrentLevel() {
