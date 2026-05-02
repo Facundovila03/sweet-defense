@@ -4,6 +4,7 @@ public class Slot {
 
     private final Coordinates position;
     private Turret turret;
+    private Turret lastTurret = null;
 
     public Slot(Coordinates position) {
         this.position = position;
@@ -21,7 +22,12 @@ public class Slot {
     }
 
     public void installTurret(Turret newTurret) {
+        this.lastTurret = this.turret;
         this.turret = newTurret;
+    }
+
+    public Turret getLastTurret() {
+        return lastTurret;
     }
 
     public Turret getTurret() {

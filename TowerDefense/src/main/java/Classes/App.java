@@ -1,10 +1,6 @@
 package Classes;
 
-import Views.LevelView;
-import Views.MenuView;
-import Views.TotalVictoryView;
-import Views.VictoryView;
-import Views.DefeatView;
+import Views.*;
 import javafx.application.Application;
 import javafx.scene.Group;
 import javafx.scene.Scene;
@@ -31,7 +27,7 @@ public class App extends Application {
                 }
             }
         };
-        MenuView c = new MenuView(game, onPlay);
+        MenuView c = new MenuView(onPlay);
         stage.setTitle("Tower Defender");
         stage.setScene(new Scene(new Group(c), 800, 600));
         stage.sizeToScene();
@@ -63,7 +59,7 @@ public class App extends Application {
         Runnable onBack = new Runnable() {
             @Override
             public void run() {
-                showDefeat(stage, game);
+                showVictory(stage, game);
             }
         };
         LevelView l = new LevelView(game, onVictory, onDefeat, onTotalVictory, onBack);
@@ -73,7 +69,7 @@ public class App extends Application {
 
     private void showVictory(Stage stage, Game game) {
         int justFinished = game.getCurrentLevel();
-        game.advanceLevel();
+        game.setLevel(justFinished + 1);
 
         Runnable onContinue = new Runnable() {
             @Override

@@ -26,7 +26,7 @@ public class Turret {
             Projectile p = projectiles.get(i);
             p.advance();
 
-            if (!p.isActive()) {
+            if (p.isNotActive()) {
                 projectiles.remove(i);
             }
         }
@@ -46,7 +46,7 @@ public class Turret {
         int highestWaypoint = -1;
 
         for (Enemy enemy : enemies) {
-            if (!enemy.isAlive) continue;
+            if (!enemy.isAlive()) continue;
             if (enemy.getPosition() == null) continue;
 
             double distance = position.distance(enemy.getPosition());
