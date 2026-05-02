@@ -1,9 +1,6 @@
 package Classes;
 
-import Views.DefeatView;
-import Views.LevelView;
-import Views.MenuView;
-import Views.VictoryView;
+import Views.*;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.scene.Group;
@@ -21,6 +18,8 @@ public class App extends Application {
     public void start(Stage stage) throws IOException {
         this.stage = stage;
         this.game = new Game();
+        SoundManager.playMusic();
+        SoundManager.setMenuVolume();
         try {
             showMenu();
         } catch (Exception e) {
@@ -44,6 +43,7 @@ public class App extends Application {
     }
 
     private void showLevel() throws IOException {
+        SoundManager.setLevelVolume();
         Runnable onVictory = () -> {
             try {
                 showVictory(stage, game);
@@ -76,6 +76,7 @@ public class App extends Application {
 
         Runnable onContinue = () -> {
             try {
+
                 showLevel();
             } catch (IOException e) {
                 showError(e);
@@ -99,15 +100,15 @@ public class App extends Application {
 
     private void showTotalVictory() {
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        SoundManager.stopMusic();
+        SoundManager.playTotalWin();
         alert.setTitle("Ganaste");
         alert.setHeaderText("Felicitaciones!");
         alert.getDialogPane().setStyle("-fx-background-color: #d88282;");
         alert.getDialogPane().lookup(".content.label").setStyle("-fx-text-fill: #df8989; -fx-font-size: 18px;");
         alert.setOnHidden(_ -> {
             try {
-
                 showMenu();
-
             } catch (IOException e) {
                 showError(e);
             }

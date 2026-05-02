@@ -69,6 +69,7 @@ public class MapView extends Pane {
             return false;
         });
         TurretView tv = new TurretView(slot.getTurret());
+        SoundManager.playTurretPlacement();
         turretsOnScreen.add(tv);
         getChildren().add(tv);
     }
@@ -81,12 +82,16 @@ public class MapView extends Pane {
                 Enemy nuevo = level.getActiveEnemies().getLast();
                 EnemyView ev = new EnemyView(nuevo);
                 enemiesOnScreen.add(ev);
+                SoundManager.playEnemySpawn();
                 this.getChildren().add(ev);
             }
         }
         enemiesOnScreen.removeIf(ev -> {
             if (ev.getEnemy().isNotAlive()) {
                 getChildren().remove(ev);
+                if (!ev.getEnemy().hasReachedBase()) {
+                    SoundManager.playEnemyDeath();
+                }
                 return true;
             }
             return false;

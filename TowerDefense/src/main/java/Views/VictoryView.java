@@ -10,6 +10,7 @@ import javafx.util.Duration;
 public class VictoryView extends VBox {
 
     public VictoryView(int levelNumber, Runnable onContinue) {
+
         this.setAlignment(Pos.CENTER);
         this.setSpacing(30);
         this.setStyle("-fx-background-image: url('/assets/fondo_blurreado.png'); -fx-background-size: cover;");
@@ -20,9 +21,13 @@ public class VictoryView extends VBox {
         Label line2 = createTitleLabel("superado!", pixelFont);
 
         this.getChildren().addAll(line1, line2);
-
+        SoundManager.stopMusic();
+        SoundManager.playLevelVictory();
         PauseTransition pause = new PauseTransition(Duration.seconds(3));
-        pause.setOnFinished(event -> onContinue.run());
+        pause.setOnFinished(event -> {
+            SoundManager.playMusic();
+            onContinue.run();
+        });
         pause.play();
     }
 
