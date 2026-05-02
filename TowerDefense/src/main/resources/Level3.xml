@@ -1,6 +1,6 @@
 <level id="3" money="100">
 
-    <waypoints>
+    <path>
         <waypoint x="0" y="400"/>
         <waypoint x="220" y="400"/>
         <waypoint x="260" y="360"/>
@@ -19,12 +19,7 @@
         <waypoint x="580" y="80"/>
         <waypoint x="620" y="50"/>
         <waypoint x="800" y="50"/>
-    </waypoints>
-    <slots>
-        <slot x="190" y="310"/>
-        <slot x="310" y="170"/>
-        <slot x="475" y="225"/>
-    </slots>
+    </path>
     <!--    cambiar despues-->
     <enemies>
         <enemy type="EASY" delay="3"/>
@@ -42,4 +37,9 @@
         <enemy type="HARD" delay="3"/>
         <enemy type="HARD" delay="3"/>
     </enemies>
+    <slots>
+        <slot x="190" y="310"/>
+        <slot x="310" y="170"/>
+        <slot x="475" y="225"/>
+    </slots>
 </level>

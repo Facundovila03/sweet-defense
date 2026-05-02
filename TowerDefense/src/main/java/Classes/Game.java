@@ -1,5 +1,6 @@
 package Classes;
 
+import java.io.IOException;
 import java.util.ArrayList;
 
 public class Game {
@@ -17,7 +18,7 @@ public class Game {
     private int score;
     private GameState state;
 
-    public Game() {
+    public Game() throws IOException {
         this.money = 100;
         this.score = 0;
         this.state = GameState.IN_PROGRESS;
@@ -55,20 +56,20 @@ public class Game {
         return true;
     }
 
-    public void setLevel(int levelInt) {
+    public void setLevel(int levelInt) throws IOException {
         this.level = createLevel(levelInt);
         this.money = level.getInitialMoney();
         this.score = 0;
         this.state = GameState.IN_PROGRESS;
     }
 
-    private Level createLevel(int levelInt) {
+    private Level createLevel(int levelInt) throws IOException {
         try {
             return LevelLoader.load("Level" + levelInt + ".xml");
         } catch (Exception e) {
             System.out.println("ERROR cargando nivel: " + e.getMessage());
             e.printStackTrace();
-            throw new RuntimeException("Error cargando el nivel: " + e.getMessage());
+            throw new IOException("Error cargando el nivel: " + e.getMessage());
         }
     }
 
