@@ -1,32 +1,47 @@
 package Views;
 
 import javafx.geometry.Pos;
-import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
+import javafx.animation.PauseTransition;
+import javafx.event.ActionEvent;
+import javafx.event.EventHandler;
+import javafx.util.Duration;
 
 public class DefeatView extends VBox {
 
     public DefeatView(Runnable onBackToMenu) {
         this.setAlignment(Pos.CENTER);
         this.setSpacing(30);
-        this.setStyle("-fx-background-color: #1a1a2e;");
+        this.setStyle("-fx-background-image: url('/assets/fondo_blurreado.png'); -fx-background-size: cover;");
         this.setPrefSize(800, 600);
 
-        Label title = new Label("¡La base fue destruida!");
-        title.setFont(new Font(36));
-        title.setStyle("-fx-text-fill: #e74c3c;");
+        Font pixelFont = Font.loadFont(getClass().getResourceAsStream("/assets/font.ttf"), 36);
+        Label line1 = createTitleLabel("¡La base fue", pixelFont, "#ffffff", "rgba(255,0,0,1)");
+        Label line2 = createTitleLabel("destruida!", pixelFont, "#ffffff", "rgba(255,0,0,1)");
 
-        Button menuBtn = new Button("Volver al menú");
-        menuBtn.setFont(new Font(16));
-        menuBtn.setStyle("-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-padding: 10 30;");
-        menuBtn.setOnAction(event -> onBackToMenu.run());
+        this.getChildren().addAll(line1, line2);
 
-        menuBtn.setOnMouseEntered(event -> menuBtn.setStyle("-fx-background-color: #ffd700; -fx-text-fill: black; -fx-padding: 10 30;"));
-        menuBtn.setOnMouseExited(event -> menuBtn.setStyle("-fx-background-color: #f0c040; -fx-text-fill: black; -fx-padding: 10 30;"));
+        PauseTransition pause = new PauseTransition(Duration.seconds(3));
+        pause.setOnFinished(new EventHandler<ActionEvent>() {
+            @Override
+            public void handle(ActionEvent event) {
+                onBackToMenu.run();
+            }
+        });
+        pause.play();
+    }
 
-        this.getChildren().add(title);
-        this.getChildren().add(menuBtn);
+    private Label createTitleLabel(String text, Font font, String textColor, String bgColor) {
+        Label label = new Label(text);
+        label.setFont(font);
+        label.setStyle(
+                "-fx-text-fill: " + textColor + ";" +
+                        "-fx-background-color: " + bgColor + ";" +
+                        "-fx-padding: 15 25;" +
+                        "-fx-background-radius: 10;"
+        );
+        return label;
     }
 }

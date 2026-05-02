@@ -1,33 +1,47 @@
 package Views;
 
 import javafx.geometry.Pos;
-import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
+import javafx.animation.PauseTransition;
+import javafx.util.Duration;
+import javafx.event.ActionEvent;
+import javafx.event.EventHandler;
 
 public class VictoryView extends VBox {
 
     public VictoryView(int levelNumber, Runnable onContinue) {
         this.setAlignment(Pos.CENTER);
         this.setSpacing(30);
-        this.setStyle("-fx-background-color: #1a1a2e;");
+        this.setStyle("-fx-background-image: url('/assets/fondo_blurreado.png'); -fx-background-size: cover;");
         this.setPrefSize(800, 600);
 
-        Label title = new Label("¡Nivel " + levelNumber + " superado!");
-        title.setFont(new Font(36));
-        title.setStyle("-fx-text-fill: #f0c040;");
+        Font pixelFont = Font.loadFont(getClass().getResourceAsStream("/assets/font.ttf"), 36);
+        Label line1 = createTitleLabel("¡Nivel " + levelNumber, pixelFont, "#ffffff", "rgba(157,255,68,0.75)");
+        Label line2 = createTitleLabel("superado!", pixelFont, "#ffffff", "rgba(157,255,68,0.75)");
 
-        Button continueBtn = new Button("Siguiente nivel");
-        continueBtn.setFont(new Font(16));
-        continueBtn.setStyle("-fx-background-color: #f0c040; -fx-text-fill: black; -fx-padding: 10 30;");
-        continueBtn.setOnAction(event -> onContinue.run());
+        this.getChildren().addAll(line1, line2);
 
-        continueBtn.setOnMouseEntered(event -> continueBtn.setStyle("-fx-background-color: #ffd700; -fx-text-fill: black; -fx-padding: 10 30;"));
-        continueBtn.setOnMouseExited(event -> continueBtn.setStyle("-fx-background-color: #f0c040; -fx-text-fill: black; -fx-padding: 10 30;"));
+        PauseTransition pause = new PauseTransition(Duration.seconds(3));
+        pause.setOnFinished(new EventHandler<ActionEvent>() {
+            @Override
+            public void handle(ActionEvent event) {
+                onContinue.run();
+            }
+        });
+        pause.play();
+    }
 
-
-        this.getChildren().add(title);
-        this.getChildren().add(continueBtn);
+    private Label createTitleLabel(String text, Font font, String textColor, String bgColor) {
+        Label label = new Label(text);
+        label.setFont(font);
+        label.setStyle(
+                "-fx-text-fill: " + textColor + ";" +
+                        "-fx-background-color: " + bgColor + ";" +
+                        "-fx-padding: 15 25;" +
+                        "-fx-background-radius: 10;"
+        );
+        return label;
     }
 }
