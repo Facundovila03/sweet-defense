@@ -27,14 +27,13 @@ public class Enemy extends Damageable {
     }
 
     public void update(double dt, ArrayList<Coordinates> waypoints) {
-        if (!isAlive()) return;
+        if (isNotAlive()) return;
         this.move(dt, waypoints);
     }
 
     public void move(double dt, ArrayList<Coordinates> waypoints) {
         if (currentWaypoint >= waypoints.size() - 1) {
             reachBase();
-
             return;
         }
 

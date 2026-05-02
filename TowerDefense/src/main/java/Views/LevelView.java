@@ -11,6 +11,7 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
+
 import java.io.IOException;
 import java.util.ArrayList;
 
@@ -29,12 +30,18 @@ public class LevelView extends VBox {
     private TurretType selectedTurret;
     private final ArrayList<TurretCardView> turretCards = new ArrayList<>();
 
-    @FXML private Label scoreLabel;
-    @FXML private Label moneyLabel;
-    @FXML private Label levelLabel;
-    @FXML private HBox shop;
-    @FXML private Pane map;
-    @FXML private Button backBtn;
+    @FXML
+    private Label scoreLabel;
+    @FXML
+    private Label moneyLabel;
+    @FXML
+    private Label levelLabel;
+    @FXML
+    private HBox shop;
+    @FXML
+    private Pane map;
+    @FXML
+    private Button backBtn;
 
     private final MapView mapView;
 
@@ -44,7 +51,7 @@ public class LevelView extends VBox {
         this.onDefeat = onDefeat;
         this.onTotalVictory = onTotalVictory;
         this.onBack = onBack;
-        this.mapView = new MapView(game.getLevel(), slot -> handleSlotClick(slot));
+        this.mapView = new MapView(game.getLevel(), this::handleSlotClick);
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/level.fxml"));
         fxmlLoader.setController(this);
         VBox root = fxmlLoader.load();

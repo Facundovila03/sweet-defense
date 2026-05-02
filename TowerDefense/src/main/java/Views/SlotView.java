@@ -15,9 +15,6 @@ public class SlotView extends Rectangle {
         Coordinates position = slot.getPosition();
         this.setY(position.getY());
         this.setX(position.getX());
-//        esto lo ponemos cuando tengamos el sprite del slot
-//        Image img = new Image(getClass().getResourceAsStream("ruta/a/la/imagen"));
-//        r.setFill(new ImagePattern(img));
         this.setFill(Color.AQUAMARINE);
         this.setOpacity(0.5);
     }
