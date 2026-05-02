@@ -58,25 +58,19 @@ public class MapView extends Pane {
 
         handleProjectileUpdate();
 
-        handleTurretUpdate();
     }
 
-    private void handleTurretUpdate() {
-        for (Slot s : level.getSlots()) {
-            if (!s.isOccupied()) continue;
-            boolean found = false;
-            for (TurretView tv : turretsOnScreen) { // me fijo entre los proyectiles en pantalla si ya lo renderice
-                if (tv.getTurret() == s.getTurret()) {
-                    found = true;
-                    break;
-                }
+    public void handleTurretUpdate(Slot slot) {
+        turretsOnScreen.removeIf(tv -> {
+            if (tv.getTurret() == slot.getTurret()) {
+                getChildren().remove(tv);
+                return true;
             }
-            if (!found) {
-                TurretView tv = new TurretView(s.getTurret());
-                turretsOnScreen.add(tv);
-                this.getChildren().add(tv);
-            }
-        }
+            return false;
+        });
+        TurretView tv = new TurretView(slot.getTurret());
+        turretsOnScreen.add(tv);
+        getChildren().add(tv);
     }
 
     private void handleEnemyUpdate() {
@@ -91,7 +85,7 @@ public class MapView extends Pane {
             }
         }
         enemiesOnScreen.removeIf(ev -> {
-            if (!ev.getEnemy().isAlive) {
+            if (!ev.getEnemy().isAlive()) {
                 getChildren().remove(ev);
                 return true;
             }
@@ -124,7 +118,7 @@ public class MapView extends Pane {
         }
         //actualizo todos
         projectilesOnScreen.removeIf(pv -> {
-            if (!pv.getProjectile().isActive()) {
+            if (pv.getProjectile().isNotActive()) {
                 getChildren().remove(pv);
                 return true;
             }
@@ -135,9 +129,4 @@ public class MapView extends Pane {
         }
     }
 
-    public void initializePath() {
-        path.setStroke(Color.SADDLEBROWN);
-        path.setStrokeWidth(100);
-        path.setFill(Color.TRANSPARENT);
-    }
 }

@@ -7,14 +7,15 @@ public class Level {
     private final ArrayList<Enemy> enemies;
     private double spawnTimer;
     private int nextEnemy;
-
+    private final int initialMoney;
     private final ArrayList<Enemy> activeEnemies;
     private final ArrayList<Slot> slots;
     private final PlayerBase base;
 
     private final int levelInt;
 
-    public Level(ArrayList<Coordinates> waypoints, ArrayList<Enemy> enemies, ArrayList<Slot> slots, PlayerBase base, int lvlInt) {
+    public Level(ArrayList<Coordinates> waypoints, ArrayList<Enemy> enemies, ArrayList<Slot> slots, PlayerBase base, int lvlInt, int initialMoney) {
+        this.initialMoney = initialMoney;
         this.slots = slots;
         this.activeEnemies = new ArrayList<>();
         this.base = base;
@@ -65,7 +66,7 @@ public class Level {
         ArrayList<Enemy> killedByTurret = new ArrayList<>();
         for (int i = activeEnemies.size() - 1; i >= 0; i--) {
             Enemy enemy = activeEnemies.get(i);
-            if (!enemy.isAlive) {
+            if (!enemy.isAlive()) {
                 if (!enemy.hasReachedBase()) {
                     killedByTurret.add(enemy);
                 }
@@ -84,7 +85,7 @@ public class Level {
     }
 
     public boolean isBaseDestroyed() {
-        return !base.isAlive;
+        return !base.isAlive();
     }
 
     public boolean isComplete() {
@@ -101,6 +102,10 @@ public class Level {
 
     public PlayerBase getBase() {
         return base;
+    }
+
+    public int getInitialMoney() {
+        return initialMoney;
     }
 
     public ArrayList<Coordinates> getWaypoints() {

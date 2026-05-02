@@ -27,7 +27,7 @@ public class Enemy extends Damageable {
     }
 
     public void update(double dt, ArrayList<Coordinates> waypoints) {
-        if (!isAlive) return;
+        if (!isAlive()) return;
         this.move(dt, waypoints);
     }
 
@@ -59,7 +59,7 @@ public class Enemy extends Damageable {
 
     private void reachBase() {
         this.reachedBase = true;
-        this.isAlive = false;
+        setAlive(false);
     }
 
     public boolean hasReachedBase() {

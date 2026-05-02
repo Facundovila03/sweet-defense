@@ -57,6 +57,6 @@ public class LevelLoader {
             slots.add(new Slot(coord));
         }
         PlayerBase base = new PlayerBase(10, waypoints.getLast());
-        return new Level(waypoints, enemies, slots, base, lvlInt);
+        return new Level(waypoints, enemies, slots, base, lvlInt, money);
     }
 }

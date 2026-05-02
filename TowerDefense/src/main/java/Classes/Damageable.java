@@ -3,7 +3,7 @@ package Classes;
 public class Damageable {
 
     private int health;
-    public boolean isAlive;
+    private boolean isAlive;
 
     public Damageable(int health) {
         this.health = health;
@@ -25,4 +25,11 @@ public class Damageable {
         return health;
     }
 
+    public boolean isAlive() {
+        return isAlive;
+    }
+
+    public void setAlive(boolean alive) {
+        isAlive = alive;
+    }
 }

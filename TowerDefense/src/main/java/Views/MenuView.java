@@ -1,6 +1,5 @@
 package Views;
 
-import Classes.Game;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Button;
@@ -13,14 +12,10 @@ public class MenuView extends VBox {
     private Button playBtn;
     @FXML
     private Button exitBtn;
-    @FXML
 
     private final Runnable onPlay;
 
-    private final Game game;
-
-    public MenuView(Game game, Runnable onPlay) throws IOException {
-        this.game = game;
+    public MenuView(Runnable onPlay) throws IOException {
         this.onPlay = onPlay;
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/menu.fxml"));
         fxmlLoader.setController(this);
