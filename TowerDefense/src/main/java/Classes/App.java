@@ -1,10 +1,6 @@
 package Classes;
 
-import Views.LevelView;
-import Views.MenuView;
-import Views.TotalVictoryView;
-import Views.VictoryView;
-import Views.DefeatView;
+import Views.*;
 import javafx.application.Application;
 import javafx.scene.Group;
 import javafx.scene.Scene;
@@ -63,7 +59,7 @@ public class App extends Application {
         Runnable onBack = new Runnable() {
             @Override
             public void run() {
-                showDefeat(stage, game);
+                showVictory(stage, game);
             }
         };
         LevelView l = new LevelView(game, onVictory, onDefeat, onTotalVictory, onBack);

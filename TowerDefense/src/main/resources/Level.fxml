@@ -16,7 +16,7 @@
                 <Label fx:id="moneyLabel" layoutX="91.0" layoutY="10.0" prefHeight="37.0" prefWidth="81.0" text="Money: " textFill="WHITE" />
             </children>
         </HBox>
-        <Pane fx:id="map" prefHeight="430.0" prefWidth="800.0" />
+        <Pane fx:id="map" prefHeight="430.0" prefWidth="800.0" style="-fx-background-image: /assets;" />
         <HBox fx:id="shop" prefHeight="161.0" prefWidth="800.0" style="-fx-background-color: #2b2b2b;" />
     </children>
 </VBox>

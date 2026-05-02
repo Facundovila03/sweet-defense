@@ -1,16 +1,24 @@
 <level id="2" money="100">
     <waypoints>
-        <waypoint x="0" y="150"/>
-        <waypoint x="300" y="150"/>
-        <waypoint x="300" y="400"/>
-        <waypoint x="600" y="400"/>
-        <waypoint x="600" y="150"/>
-        <waypoint x="800" y="150"/>
+        <waypoint x="0" y="230"/>
+        <waypoint x="280" y="230"/>
+        <waypoint x="315" y="260"/>
+        <waypoint x="315" y="320"/>
+        <waypoint x="340" y="347"/>
+        <waypoint x="400" y="340"/>
+        <waypoint x="420" y="315"/>
+        <waypoint x="420" y="120"/>
+        <waypoint x="450" y="100"/>
+        <waypoint x="520" y="100"/>
+        <waypoint x="550" y="125"/>
+        <waypoint x="550" y="200"/>
+        <waypoint x="580" y="225"/>
+        <waypoint x="800" y="225"/>
     </waypoints>
     <slots>
-        <slot x="120" y="180"/>
-        <slot x="430" y="280"/>
-        <slot x="650" y="280"/>
+        <slot x="230" y="300"/>
+        <slot x="360" y="255"/>
+        <slot x="620" y="150"/>
     </slots>
     <!--    cambiar despues:-->
     <enemies>
