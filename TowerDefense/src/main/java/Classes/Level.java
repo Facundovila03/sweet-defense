@@ -17,6 +17,7 @@ public class Level {
     public Level(ArrayList<Coordinates> waypoints, ArrayList<Enemy> enemies, ArrayList<Slot> slots, PlayerBase base, int lvlInt) {
         this.slots = slots;
         this.activeEnemies = new ArrayList<>();
+        this.base = base;
         this.spawnTimer = 0.0;
         this.enemies = enemies;
         this.waypoints = waypoints;
