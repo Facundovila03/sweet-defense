@@ -1,10 +1,16 @@
 package Classes;
 
+import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 import org.w3c.dom.NodeList;
 
+import javax.xml.XMLConstants;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
+import javax.xml.transform.stream.StreamSource;
+import javax.xml.validation.Schema;
+import javax.xml.validation.SchemaFactory;
+import javax.xml.validation.Validator;
 import java.util.ArrayList;
 
 public class LevelLoader {
@@ -12,13 +18,19 @@ public class LevelLoader {
     public static Level load(String filename) throws Exception {
 
         // abrir archivo
-        var input = Level.class.getResourceAsStream("/" + filename);
-        if (input == null) throw new Exception("No se encontro el archivo: " + filename);
+        var inputValidation = Level.class.getResourceAsStream("/" + filename);
+        var inputParser = Level.class.getResourceAsStream("/" + filename);
+        if (inputParser == null) throw new Exception("No se encontro el archivo: " + filename);
+
+        SchemaFactory schemaFactory = SchemaFactory.newInstance(XMLConstants.W3C_XML_SCHEMA_NS_URI);
+        Schema schema = schemaFactory.newSchema(LevelLoader.class.getResource("/level.xsd"));
+        Validator validator = schema.newValidator();
+        validator.validate(new StreamSource(inputValidation));
 
         //parseo el xml con DOM
         DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
         DocumentBuilder builder = factory.newDocumentBuilder();
-        var doc = builder.parse(input);
+        var doc = builder.parse(inputParser);
         doc.getDocumentElement().normalize();
         Element root = doc.getDocumentElement();
 
@@ -27,6 +39,19 @@ public class LevelLoader {
 
 
         //? lista de waypoints
+        var waypoints = availableWaypoints(doc);
+
+        //? Lista de enemigos
+        var enemies = availableEnemies(doc);
+
+        //? Lista de slots disponibles
+        var slots = availableSlots(doc);
+
+        PlayerBase base = new PlayerBase(10, waypoints.getLast());
+        return new Level(waypoints, enemies, slots, base, lvlInt, money);
+    }
+
+    private static ArrayList<Coordinates> availableWaypoints(Document doc) {
         var waypoints = new ArrayList<Coordinates>();
         NodeList waypointNodes = doc.getElementsByTagName("waypoint");
         for (int i = 0; i < waypointNodes.getLength(); i++) {
@@ -35,8 +60,10 @@ public class LevelLoader {
             double y = Double.parseDouble(e.getAttribute("y"));
             waypoints.add(new Coordinates(x, y));
         }
+        return waypoints;
+    }
 
-        //? Lsita de enemigos
+    private static ArrayList<Enemy> availableEnemies(Document doc) {
         var enemies = new ArrayList<Enemy>();
         NodeList enemiesNodes = doc.getElementsByTagName("enemy");
         for (int i = 0; i < enemiesNodes.getLength(); i++) {
@@ -45,8 +72,10 @@ public class LevelLoader {
             double delay = Double.parseDouble(e.getAttribute("delay"));
             enemies.add(new Enemy(type, delay));
         }
+        return enemies;
+    }
 
-        //? Lista de slots disponibles
+    private static ArrayList<Slot> availableSlots(Document doc) {
         var slots = new ArrayList<Slot>();
         NodeList slotsNodes = doc.getElementsByTagName("slot");
         for (int i = 0; i < slotsNodes.getLength(); i++) {
@@ -56,7 +85,6 @@ public class LevelLoader {
             var coord = new Coordinates(posX, posY);
             slots.add(new Slot(coord));
         }
-        PlayerBase base = new PlayerBase(10, waypoints.getLast());
-        return new Level(waypoints, enemies, slots, base, lvlInt, money);
+        return slots;
     }
 }

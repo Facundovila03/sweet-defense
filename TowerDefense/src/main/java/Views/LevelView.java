@@ -11,6 +11,7 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
+
 import java.io.IOException;
 import java.util.ArrayList;
 
@@ -29,12 +30,18 @@ public class LevelView extends VBox {
     private TurretType selectedTurret;
     private final ArrayList<TurretCardView> turretCards = new ArrayList<>();
 
-    @FXML private Label scoreLabel;
-    @FXML private Label moneyLabel;
-    @FXML private Label levelLabel;
-    @FXML private HBox shop;
-    @FXML private Pane map;
-    @FXML private Button backBtn;
+    @FXML
+    private Label scoreLabel;
+    @FXML
+    private Label moneyLabel;
+    @FXML
+    private Label levelLabel;
+    @FXML
+    private HBox shop;
+    @FXML
+    private Pane map;
+    @FXML
+    private Button backBtn;
 
     private final MapView mapView;
 
@@ -44,7 +51,7 @@ public class LevelView extends VBox {
         this.onDefeat = onDefeat;
         this.onTotalVictory = onTotalVictory;
         this.onBack = onBack;
-        this.mapView = new MapView(game.getLevel(), slot -> handleSlotClick(slot));
+        this.mapView = new MapView(game.getLevel(), this::handleSlotClick);
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/level.fxml"));
         fxmlLoader.setController(this);
         VBox root = fxmlLoader.load();
@@ -66,13 +73,13 @@ public class LevelView extends VBox {
         levelLabel.setText("Level: " + game.getCurrentLevel());
         mapView.update();
 
-        if (game.getState() == Game.GameState.LEVEL_VICTORY) {
+        if (game.isLevelWon()) {
             updateLoop.stop();
             onVictory.run();
-        } else if (game.getState() == Game.GameState.DEFEAT) {
+        } else if (game.isDefeated()) { // tell dont ask, que haga la comparacion la clase, no nosotros
             updateLoop.stop();
             onDefeat.run();
-        } else if (game.getState() == Game.GameState.TOTAL_VICTORY) {
+        } else if (game.isTotalVictory()) {
             updateLoop.stop();
             onTotalVictory.run();
         }

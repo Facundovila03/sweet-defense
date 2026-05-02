@@ -25,9 +25,6 @@ public class Level {
         this.levelInt = lvlInt;
     }
 
-    public int getLevelInt() {
-        return levelInt;
-    }
 
     public ArrayList<Enemy> update(double dt) {
 
@@ -66,7 +63,7 @@ public class Level {
         ArrayList<Enemy> killedByTurret = new ArrayList<>();
         for (int i = activeEnemies.size() - 1; i >= 0; i--) {
             Enemy enemy = activeEnemies.get(i);
-            if (!enemy.isAlive()) {
+            if (enemy.isNotAlive()) {
                 if (!enemy.hasReachedBase()) {
                     killedByTurret.add(enemy);
                 }
@@ -84,8 +81,12 @@ public class Level {
         return Double.MAX_VALUE;
     }
 
+    public int getLevelInt() {
+        return levelInt;
+    }
+
     public boolean isBaseDestroyed() {
-        return !base.isAlive();
+        return base.isNotAlive();
     }
 
     public boolean isComplete() {
@@ -98,10 +99,6 @@ public class Level {
 
     public ArrayList<Slot> getSlots() {
         return slots;
-    }
-
-    public PlayerBase getBase() {
-        return base;
     }
 
     public int getInitialMoney() {

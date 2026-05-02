@@ -1,12 +1,10 @@
 package Views;
 
+import javafx.animation.PauseTransition;
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
-import javafx.animation.PauseTransition;
-import javafx.event.ActionEvent;
-import javafx.event.EventHandler;
 import javafx.util.Duration;
 
 public class TotalVictoryView extends VBox {
@@ -24,12 +22,7 @@ public class TotalVictoryView extends VBox {
         this.getChildren().addAll(line1, line2);
 
         PauseTransition pause = new PauseTransition(Duration.seconds(3));
-        pause.setOnFinished(new EventHandler<ActionEvent>() {
-            @Override
-            public void handle(ActionEvent event) {
-                onBackToMenu.run();
-            }
-        });
+        pause.setOnFinished(event -> onBackToMenu.run());
         pause.play();
     }
 

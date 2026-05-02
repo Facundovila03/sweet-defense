@@ -67,7 +67,8 @@ public class TurretCardView extends VBox {
             if (stream != null) {
                 imgView.setImage(new Image(stream));
             }
-        } catch (Exception ignored) {}
+        } catch (Exception ignored) {
+        }
 
         Label costLabel = new Label("$" + type.getCost());
         costLabel.setStyle(
@@ -79,8 +80,8 @@ public class TurretCardView extends VBox {
 
         this.getChildren().addAll(nameLabel, imgView, costLabel);
 
-        DropShadow normalGlow   = new DropShadow(8,  Color.web("#c8845a", 0.0));
-        DropShadow hoverGlow    = new DropShadow(18, Color.web("#c8845a", 0.5));
+        DropShadow normalGlow = new DropShadow(8, Color.web("#c8845a", 0.0));
+        DropShadow hoverGlow = new DropShadow(18, Color.web("#c8845a", 0.5));
         DropShadow selectedGlow = new DropShadow(22, Color.web("#b4463c", 0.7));
 
         this.setEffect(normalGlow);
@@ -111,9 +112,6 @@ public class TurretCardView extends VBox {
         }
     }
 
-    public TurretType getTurretType() {
-        return turretType;
-    }
 
     private String formatName(String raw) {
         return raw.charAt(0) + raw.substring(1).toLowerCase();

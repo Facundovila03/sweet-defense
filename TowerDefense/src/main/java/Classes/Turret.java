@@ -46,7 +46,7 @@ public class Turret {
         int highestWaypoint = -1;
 
         for (Enemy enemy : enemies) {
-            if (!enemy.isAlive()) continue;
+            if (enemy.isNotAlive()) continue;
             if (enemy.getPosition() == null) continue;
 
             double distance = position.distance(enemy.getPosition());
