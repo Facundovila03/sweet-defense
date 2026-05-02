@@ -7,7 +7,7 @@ public class Enemy extends Damageable {
     private final EnemyType type;
     private boolean reachedBase;
     private int currentWaypoint;
-    public Coordinates position;
+    private Coordinates position;
 
     private final double delay;
 
@@ -18,18 +18,23 @@ public class Enemy extends Damageable {
         this.delay = delay;
     }
 
+    public Coordinates getPosition() {
+        return position;
+    }
+
     public double getDelay() {
         return this.delay;
     }
 
     public void update(double dt, ArrayList<Coordinates> waypoints) {
-        if (!isAlive) return;
+        if (!isAlive()) return;
         this.move(dt, waypoints);
     }
 
     public void move(double dt, ArrayList<Coordinates> waypoints) {
         if (currentWaypoint >= waypoints.size() - 1) {
             reachBase();
+
             return;
         }
 
@@ -54,7 +59,7 @@ public class Enemy extends Damageable {
 
     private void reachBase() {
         this.reachedBase = true;
-        this.isAlive = false;
+        setAlive(false);
     }
 
     public boolean hasReachedBase() {

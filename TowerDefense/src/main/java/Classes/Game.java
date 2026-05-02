@@ -3,12 +3,7 @@ package Classes;
 import java.util.ArrayList;
 
 public class Game {
-    private static final int DEBUG_START_LEVEL = 3;
-    private static final LevelType[] LEVEL_ORDER = {    // en principio dejo 3, mas adelnate agregamos superhard de ultima
-            LevelType.EASY,
-            LevelType.MEDIUM,
-            LevelType.HARD
-    };
+    private static final int TOTAL_LEVELS = 3;
 
     public enum GameState {
         IN_PROGRESS,
@@ -18,17 +13,15 @@ public class Game {
     }
 
     private Level level;
-    private int currentLevelIndex;
     private int money;
     private int score;
     private GameState state;
 
     public Game() {
-        this.currentLevelIndex = 0;
         this.money = 100;
         this.score = 0;
         this.state = GameState.IN_PROGRESS;
-        this.level = createLevel(LEVEL_ORDER[0]);   // siempre arrancamos en easy n1 te cambie ya esto para que no pueda elegur el usuaroio
+        this.level = createLevel(1);   // siempre arrancamos en easy n1 te cambie ya esto para que no pueda elegur el usuaroio
     }
 
 
@@ -45,7 +38,7 @@ public class Game {
         if (level.isBaseDestroyed()) {
             state = GameState.DEFEAT;
         } else if (level.isComplete()) {
-            if (currentLevelIndex == LEVEL_ORDER.length - 1) {
+            if (getCurrentLevel() == TOTAL_LEVELS) {
                 state = GameState.TOTAL_VICTORY;
             } else {
                 state = GameState.LEVEL_VICTORY;
@@ -62,51 +55,23 @@ public class Game {
         return true;
     }
 
-    // aca te vole setLevel - despues borramos este comentario, lo dejo por si queremos probar algo despues, no lo revise mucho:
-
-
-    public void setLevel(int dif) {
-        LevelType levelType = switch (dif) {
-            case 1 -> LevelType.EASY;
-            case 2 -> LevelType.MEDIUM;
-            case 3 -> LevelType.HARD;
-            default -> throw new IllegalArgumentException("El nivel debe ser entre 1 y 3");
-        };
-        this.level = createLevel(levelType);
-        this.money = 100;
+    public void setLevel(int levelInt) {
+        this.level = createLevel(levelInt);
+        this.money = level.getInitialMoney();
         this.score = 0;
         this.state = GameState.IN_PROGRESS;
     }
 
-    public void advanceLevel() {
-        currentLevelIndex++;
-        level = createLevel(LEVEL_ORDER[currentLevelIndex]);
-        state = GameState.IN_PROGRESS;
-    }
-
-    private Level createLevel(LevelType levelType) {
-        int numLevel = levelType.getNumLevel();
+    private Level createLevel(int levelInt) {
         try {
-            return LevelLoader.load("Level" + DEBUG_START_LEVEL + ".xml");
+            return LevelLoader.load("Level" + levelInt + ".xml");
         } catch (Exception e) {
             System.out.println("ERROR cargando nivel: " + e.getMessage());
             e.printStackTrace();
             throw new RuntimeException("Error cargando el nivel: " + e.getMessage());
-
         }
     }
 
-    private ArrayList<Slot> createSlots(LevelType levelType) {  // despues definimos bien como inicializamos los slots en cada nivel
-        ArrayList<Slot> slots = new ArrayList<>();
-        if (levelType == LevelType.EASY) {
-            slots.add(new Slot(new Coordinates(200, 200)));
-        } else if (levelType == LevelType.MEDIUM) {
-            slots.add(new Slot(new Coordinates(200, 200)));
-        } else if (levelType == LevelType.HARD) {
-            slots.add(new Slot(new Coordinates(200, 200)));
-        }
-        return slots;
-    }
 
     public Level getLevel() {
         return level;
@@ -125,6 +90,6 @@ public class Game {
     }
 
     public int getCurrentLevel() {
-        return currentLevelIndex + 1;
+        return level.getLevelInt();
     } // este lo vamos a usar para la vista mas que nada pero si no sirve lo sacamos
 }

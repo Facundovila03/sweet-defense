@@ -1,32 +1,41 @@
 package Classes;
 
 public enum TurretType {
-    SIMPLE(100, 2000, 1, 50),
-    FAST(100, 1000, 1, 75),
-    STRONG(100, 2000, 2, 100),
-    DISTANT(200, 2000, 1, 125);
+    SIMPLE(100, 2.0, 1, 50, 0),
+    FAST(100, 1.0, 1, 75, 1),
+    STRONG(100, 2.0, 2, 100, 2),
+    DISTANT(200, 2.0, 1, 125, 3);
 
     private final int range;
-    private final int bulletRate;    // usamos milisegundos!
+    private final double bulletRate;
+    private final int sprite;
     private final int damage;
     private final int cost;
 
-    TurretType(int range, int bulletRate, int damage, int cost) {
+    TurretType(int range, double bulletRate, int damage, int cost, int sprite) {
         this.range = range;
         this.bulletRate = bulletRate;
         this.damage = damage;
         this.cost = cost;
+        this.sprite = sprite;
     }
 
     public int getRange() {
         return range;
     }
-    public int getBulletRate() {
+
+    public double getBulletRate() {
         return bulletRate;
     }
+
     public int getDamage() {
         return damage;
     }
+
+    public int getSprite() {
+        return sprite;
+    }
+
     public int getCost() {
         return cost;
     }
