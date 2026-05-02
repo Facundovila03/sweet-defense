@@ -26,7 +26,11 @@ public class MapView extends Pane {
         this.enemiesOnScreen = new ArrayList<>();
         double[] doubleCoordinates = toDoubleArray(level.getWaypoints());
         this.path = new Polyline(doubleCoordinates);
+        path.setStroke(Color.TRANSPARENT);
         this.getChildren().add(path);
+        String backgroundPath = getClass().getResource("/assets/fondo" + level.getLevelInt() + ".png").toExternalForm();
+        this.setStyle("-fx-background-image: url('" + backgroundPath + "'); -fx-background-size: cover;");
+        this.setOnMouseClicked(e -> System.out.println(e.getX() + ", " + e.getY()));
         loadSlots(onSlotClick);
     }
 
