@@ -27,7 +27,7 @@ public class App extends Application {
                 }
             }
         };
-        MenuView c = new MenuView(game, onPlay);
+        MenuView c = new MenuView(onPlay);
         stage.setTitle("Tower Defender");
         stage.setScene(new Scene(new Group(c), 800, 600));
         stage.sizeToScene();
@@ -69,7 +69,7 @@ public class App extends Application {
 
     private void showVictory(Stage stage, Game game) {
         int justFinished = game.getCurrentLevel();
-        game.advanceLevel();
+        game.setLevel(justFinished + 1);
 
         Runnable onContinue = new Runnable() {
             @Override

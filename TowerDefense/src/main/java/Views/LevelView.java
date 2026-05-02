@@ -1,6 +1,7 @@
 package Views;
 
 import Classes.Game;
+import Classes.Slot;
 import Classes.TurretType;
 import javafx.animation.AnimationTimer;
 import javafx.fxml.FXML;
@@ -51,11 +52,19 @@ public class LevelView extends VBox {
         this.onDefeat = onDefeat;
         this.onTotalVictory = onTotalVictory;
         this.onBack = onBack;
-        this.mapView = new MapView(game.getLevel(), slot -> game.buyTurret(selectedTurret, slot));
+        this.mapView = new MapView(game.getLevel(), slot -> {
+            handleSlotClick(slot);
+        });
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/level.fxml"));
         fxmlLoader.setController(this);
         VBox root = fxmlLoader.load();
         this.getChildren().add(root);
+    }
+
+    public void handleSlotClick(Slot slot) {
+        if (game.buyTurret(selectedTurret, slot)) {
+            mapView.handleTurretUpdate(slot);
+        }
     }
 
     private void updateGame() {

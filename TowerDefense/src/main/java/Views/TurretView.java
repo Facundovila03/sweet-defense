@@ -17,7 +17,7 @@ public class TurretView extends Rectangle {
 
         var img = new Image(getClass().getResourceAsStream("/assets/raid" + turret.getSprite() + ".png"));
         this.setFill(new ImagePattern(img));
-
+        this.setMouseTransparent(true);
     }
 
     public Turret getTurret() {
