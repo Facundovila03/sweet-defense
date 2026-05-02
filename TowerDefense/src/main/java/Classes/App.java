@@ -45,7 +45,7 @@ public class App extends Application {
         Runnable onDefeat = new Runnable() {
             @Override
             public void run() {
-                showDefeat(stage, game);
+                showDefeat(stage);
             }
         };
 
@@ -85,7 +85,7 @@ public class App extends Application {
         stage.getScene().setRoot(new Group(v));
     }
 
-    private void showDefeat(Stage stage, Game game) {
+    private void showDefeat(Stage stage) {
         Runnable onBackToMenu = new Runnable() {
             @Override
             public void run() {

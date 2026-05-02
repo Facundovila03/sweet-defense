@@ -3,8 +3,13 @@ package Classes;
 import org.w3c.dom.Element;
 import org.w3c.dom.NodeList;
 
+import javax.xml.XMLConstants;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
+import javax.xml.transform.stream.StreamSource;
+import javax.xml.validation.Schema;
+import javax.xml.validation.SchemaFactory;
+import javax.xml.validation.Validator;
 import java.util.ArrayList;
 
 public class LevelLoader {
@@ -12,13 +17,19 @@ public class LevelLoader {
     public static Level load(String filename) throws Exception {
 
         // abrir archivo
-        var input = Level.class.getResourceAsStream("/" + filename);
-        if (input == null) throw new Exception("No se encontro el archivo: " + filename);
+        var inputValidation = Level.class.getResourceAsStream("/" + filename);
+        var inputParser = Level.class.getResourceAsStream("/" + filename);
+        if (inputParser == null) throw new Exception("No se encontro el archivo: " + filename);
+
+        SchemaFactory schemaFactory = SchemaFactory.newInstance(XMLConstants.W3C_XML_SCHEMA_NS_URI);
+        Schema schema = schemaFactory.newSchema(LevelLoader.class.getResource("/level.xsd"));
+        Validator validator = schema.newValidator();
+        validator.validate(new StreamSource(inputValidation));
 
         //parseo el xml con DOM
         DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
         DocumentBuilder builder = factory.newDocumentBuilder();
-        var doc = builder.parse(input);
+        var doc = builder.parse(inputParser);
         doc.getDocumentElement().normalize();
         Element root = doc.getDocumentElement();
 
