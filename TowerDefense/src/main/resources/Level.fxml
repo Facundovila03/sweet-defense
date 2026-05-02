@@ -18,6 +18,5 @@
         </HBox>
         <Pane fx:id="map" prefHeight="410.0" prefWidth="800.0" />
         <HBox fx:id="shop" prefHeight="154.0" prefWidth="800.0" alignment="CENTER" spacing="20" style="-fx-background-color: #1a1a2e; -fx-border-color: rgba(100,150,255,0.25); -fx-border-width: 1 0 0 0; -fx-padding: 12 30 12 30;" />
-
     </children>
 </VBox>
