@@ -11,8 +11,9 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
-
 import java.io.IOException;
+import java.util.ArrayList;
+
 
 public class LevelView extends VBox {
 
@@ -26,23 +27,14 @@ public class LevelView extends VBox {
     private static final long MS_PER_FRAME = 16;
 
     private TurretType selectedTurret;
-    @FXML
-    private Label scoreLabel;
+    private final ArrayList<TurretCardView> turretCards = new ArrayList<>();
 
-    @FXML
-    private Label moneyLabel;
-
-    @FXML
-    private Label levelLabel;
-
-    @FXML
-    private HBox shop;
-
-    @FXML
-    private Pane map;
-
-    @FXML
-    private Button backBtn;
+    @FXML private Label scoreLabel;
+    @FXML private Label moneyLabel;
+    @FXML private Label levelLabel;
+    @FXML private HBox shop;
+    @FXML private Pane map;
+    @FXML private Button backBtn;
 
     private final MapView mapView;
 
@@ -52,9 +44,7 @@ public class LevelView extends VBox {
         this.onDefeat = onDefeat;
         this.onTotalVictory = onTotalVictory;
         this.onBack = onBack;
-        this.mapView = new MapView(game.getLevel(), slot -> {
-            handleSlotClick(slot);
-        });
+        this.mapView = new MapView(game.getLevel(), slot -> handleSlotClick(slot));
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/level.fxml"));
         fxmlLoader.setController(this);
         VBox root = fxmlLoader.load();
@@ -62,6 +52,7 @@ public class LevelView extends VBox {
     }
 
     public void handleSlotClick(Slot slot) {
+        if (selectedTurret == null) return;
         if (game.buyTurret(selectedTurret, slot)) {
             mapView.handleTurretUpdate(slot);
         }
@@ -89,19 +80,26 @@ public class LevelView extends VBox {
 
     public void initialize() {
 
-        //? lleno el shop
+        shop.setAlignment(javafx.geometry.Pos.CENTER);
+        shop.setSpacing(20);
+
         for (TurretType t : TurretType.values()) {
-            Button btn = new Button(t.name() + "\n$" + t.getCost());
-            btn.setOnAction(e -> selectedTurret = t);
-            shop.getChildren().add(btn);
+            TurretCardView card = new TurretCardView(t);
+            turretCards.add(card);
+
+            card.setOnMouseClicked(e -> {
+                selectedTurret = t;
+                for (TurretCardView c : turretCards) {
+                    c.setSelected(c == card);
+                }
+            });
+
+            shop.getChildren().add(card);
         }
 
         levelLabel.textProperty().setValue("level " + game.getLevel().getLevelInt());
 
-        //-> boton de back temporario
-        backBtn.setOnAction(event -> {
-            onBack.run();
-        });
+        backBtn.setOnAction(event -> onBack.run());
 
         this.updateLoop = new AnimationTimer() {
             static final long NANOSECONDS_PER_FRAME = MS_PER_FRAME * 1_000_000;
