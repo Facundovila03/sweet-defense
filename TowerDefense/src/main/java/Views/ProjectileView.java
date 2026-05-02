@@ -5,6 +5,8 @@ import javafx.scene.image.Image;
 import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Circle;
 
+import java.util.Objects;
+
 public class ProjectileView extends Circle {
     private final Projectile projectile;
 
@@ -12,7 +14,7 @@ public class ProjectileView extends Circle {
         super(5);
         this.projectile = projectile;
 
-        var img = new Image(getClass().getResourceAsStream("/assets/balas" + projectile.getColor() + ".png"));
+        var img = new Image(Objects.requireNonNull(getClass().getResourceAsStream("/assets/balas" + projectile.getColor() + ".png")));
         this.setFill(new ImagePattern(img));
     }
 

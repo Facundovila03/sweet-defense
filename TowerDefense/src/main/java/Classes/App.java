@@ -17,14 +17,11 @@ public class App extends Application {
     }
 
     public void showMenu(Stage stage, Game game) throws IOException {
-        Runnable onPlay = new Runnable() {
-            @Override
-            public void run() {
-                try {
-                    showLevel(stage, game);
-                } catch (IOException e) {
-                    throw new RuntimeException(e);
-                }
+        Runnable onPlay = () -> {
+            try {
+                showLevel(stage, game);
+            } catch (IOException e) {
+                throw new RuntimeException(e);
             }
         };
         MenuView c = new MenuView(onPlay);
@@ -35,33 +32,13 @@ public class App extends Application {
     }
 
     private void showLevel(Stage stage, Game game) throws IOException {
-        Runnable onVictory = new Runnable() {
-            @Override
-            public void run() {
-                showVictory(stage, game);
-            }
-        };
+        Runnable onVictory = () -> showVictory(stage, game);
 
-        Runnable onDefeat = new Runnable() {
-            @Override
-            public void run() {
-                showDefeat(stage);
-            }
-        };
+        Runnable onDefeat = () -> showDefeat(stage);
 
-        Runnable onTotalVictory = new Runnable() {
-            @Override
-            public void run() {
-                showTotalVictory(stage, game);
-            }
-        };
+        Runnable onTotalVictory = () -> showTotalVictory(stage, game);
 
-        Runnable onBack = new Runnable() {
-            @Override
-            public void run() {
-                showVictory(stage, game);
-            }
-        };
+        Runnable onBack = () -> showVictory(stage, game);
         LevelView l = new LevelView(game, onVictory, onDefeat, onTotalVictory, onBack);
         stage.setTitle("Tower Defender - Level " + game.getCurrentLevel());
         stage.getScene().setRoot(new Group(l));
@@ -71,14 +48,11 @@ public class App extends Application {
         int justFinished = game.getCurrentLevel();
         game.setLevel(justFinished + 1);
 
-        Runnable onContinue = new Runnable() {
-            @Override
-            public void run() {
-                try {
-                    showLevel(stage, game);
-                } catch (IOException e) {
-                    throw new RuntimeException(e);
-                }
+        Runnable onContinue = () -> {
+            try {
+                showLevel(stage, game);
+            } catch (IOException e) {
+                throw new RuntimeException(e);
             }
         };
         VictoryView v = new VictoryView(justFinished, onContinue);
@@ -101,14 +75,11 @@ public class App extends Application {
     }
 
     private void showTotalVictory(Stage stage, Game game) {
-        Runnable onBackToMenu = new Runnable() {
-            @Override
-            public void run() {
-                try {
-                    showMenu(stage, new Game());
-                } catch (IOException e) {
-                    throw new RuntimeException(e);
-                }
+        Runnable onBackToMenu = () -> {
+            try {
+                showMenu(stage, new Game());
+            } catch (IOException e) {
+                throw new RuntimeException(e);
             }
         };
         TotalVictoryView tv = new TotalVictoryView(onBackToMenu);

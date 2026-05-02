@@ -12,9 +12,9 @@ public class MapView extends Pane {
 
     private final Level level;
 
-    private ArrayList<EnemyView> enemiesOnScreen;
-    private ArrayList<ProjectileView> projectilesOnScreen;
-    private ArrayList<TurretView> turretsOnScreen;
+    private final ArrayList<EnemyView> enemiesOnScreen;
+    private final ArrayList<ProjectileView> projectilesOnScreen;
+    private final ArrayList<TurretView> turretsOnScreen;
 
     public final Polyline path;
 
@@ -85,7 +85,7 @@ public class MapView extends Pane {
             }
         }
         enemiesOnScreen.removeIf(ev -> {
-            if (!ev.getEnemy().isAlive()) {
+            if (ev.getEnemy().isNotAlive()) {
                 getChildren().remove(ev);
                 return true;
             }

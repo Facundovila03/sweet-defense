@@ -1,5 +1,6 @@
 package Classes;
 
+import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 import org.w3c.dom.NodeList;
 
@@ -38,6 +39,19 @@ public class LevelLoader {
 
 
         //? lista de waypoints
+        var waypoints = availableWaypoints(doc);
+
+        //? Lista de enemigos
+        var enemies = availableEnemies(doc);
+
+        //? Lista de slots disponibles
+        var slots = availableSlots(doc);
+
+        PlayerBase base = new PlayerBase(10, waypoints.getLast());
+        return new Level(waypoints, enemies, slots, base, lvlInt, money);
+    }
+
+    private static ArrayList<Coordinates> availableWaypoints(Document doc) {
         var waypoints = new ArrayList<Coordinates>();
         NodeList waypointNodes = doc.getElementsByTagName("waypoint");
         for (int i = 0; i < waypointNodes.getLength(); i++) {
@@ -46,8 +60,10 @@ public class LevelLoader {
             double y = Double.parseDouble(e.getAttribute("y"));
             waypoints.add(new Coordinates(x, y));
         }
+        return waypoints;
+    }
 
-        //? Lsita de enemigos
+    private static ArrayList<Enemy> availableEnemies(Document doc) {
         var enemies = new ArrayList<Enemy>();
         NodeList enemiesNodes = doc.getElementsByTagName("enemy");
         for (int i = 0; i < enemiesNodes.getLength(); i++) {
@@ -56,8 +72,10 @@ public class LevelLoader {
             double delay = Double.parseDouble(e.getAttribute("delay"));
             enemies.add(new Enemy(type, delay));
         }
+        return enemies;
+    }
 
-        //? Lista de slots disponibles
+    private static ArrayList<Slot> availableSlots(Document doc) {
         var slots = new ArrayList<Slot>();
         NodeList slotsNodes = doc.getElementsByTagName("slot");
         for (int i = 0; i < slotsNodes.getLength(); i++) {
@@ -67,7 +85,6 @@ public class LevelLoader {
             var coord = new Coordinates(posX, posY);
             slots.add(new Slot(coord));
         }
-        PlayerBase base = new PlayerBase(10, waypoints.getLast());
-        return new Level(waypoints, enemies, slots, base, lvlInt, money);
+        return slots;
     }
 }

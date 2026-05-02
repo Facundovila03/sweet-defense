@@ -31,7 +31,7 @@ public class Projectile {
     public void advance() {
         if (!active) return;
 
-        if (!target.isAlive()) {
+        if (target.isNotAlive()) {
             active = false;
             return;
         }

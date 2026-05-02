@@ -25,8 +25,8 @@ public class Damageable {
         return health;
     }
 
-    public boolean isAlive() {
-        return isAlive;
+    public boolean isNotAlive() {
+        return !isAlive;
     }
 
     public void setAlive(boolean alive) {
