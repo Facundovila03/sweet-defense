@@ -6,6 +6,7 @@ import Classes.TurretType;
 import javafx.animation.AnimationTimer;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
@@ -21,7 +22,7 @@ public class LevelView extends VBox {
     private final Runnable onVictory;
     private final Runnable onDefeat;
     private final Runnable onTotalVictory;
-//    private final Runnable onBack;
+    private final Runnable onBack;
 
     private AnimationTimer updateLoop;
     private static final long MS_PER_FRAME = 16;
@@ -39,17 +40,17 @@ public class LevelView extends VBox {
     private HBox shop;
     @FXML
     private Pane map;
-//    @FXML
-//    private Button backBtn;
+    @FXML
+    private Button backBtn;
 
     private final MapView mapView;
 
-    public LevelView(Game game, Runnable onVictory, Runnable onDefeat, Runnable onTotalVictory) throws IOException {
+    public LevelView(Game game, Runnable onVictory, Runnable onDefeat, Runnable onTotalVictory, Runnable onBack) throws IOException {
         this.game = game;
         this.onVictory = onVictory;
         this.onDefeat = onDefeat;
         this.onTotalVictory = onTotalVictory;
-//        this.onBack = onBack;
+        this.onBack = onBack;
         this.mapView = new MapView(game.getLevel(), this::handleSlotClick);
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/level.fxml"));
         fxmlLoader.setController(this);
@@ -72,13 +73,13 @@ public class LevelView extends VBox {
         levelLabel.setText("Level: " + game.getCurrentLevel());
         mapView.update();
 
-        if (game.getState() == Game.GameState.LEVEL_VICTORY) {
+        if (game.isLevelWon()) {
             updateLoop.stop();
             onVictory.run();
-        } else if (game.getState() == Game.GameState.DEFEAT) {
+        } else if (game.isDefeated()) { // tell dont ask, que haga la comparacion la clase, no nosotros
             updateLoop.stop();
             onDefeat.run();
-        } else if (game.getState() == Game.GameState.TOTAL_VICTORY) {
+        } else if (game.isTotalVictory()) {
             updateLoop.stop();
             onTotalVictory.run();
         }
@@ -105,7 +106,7 @@ public class LevelView extends VBox {
 
         levelLabel.textProperty().setValue("level " + game.getLevel().getLevelInt());
 
-//        backBtn.setOnAction(event -> onBack.run());
+        backBtn.setOnAction(event -> onBack.run());
 
         this.updateLoop = new AnimationTimer() {
             static final long NANOSECONDS_PER_FRAME = MS_PER_FRAME * 1_000_000;
