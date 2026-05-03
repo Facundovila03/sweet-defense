@@ -59,11 +59,7 @@ public class Turret {
     }
 
     private Projectile createProjectile(Enemy target) {
-        if (type == TurretType.STRONG) {
-            return new Projectile(position, target, getDamage(), 1);
-        } else {
-            return new Projectile(position, target, getDamage(), 0);
-        }
+        return new Projectile(position, target, getDamage(), type.getProjectileColor());
     }
 
     public int getRange() {
