@@ -22,7 +22,6 @@ public class LevelView extends VBox {
     private final Runnable onVictory;
     private final Runnable onDefeat;
     private final Runnable onTotalVictory;
-    private final Runnable onBack;
 
     private AnimationTimer updateLoop;
     private static final long MS_PER_FRAME = 16;
@@ -45,12 +44,11 @@ public class LevelView extends VBox {
 
     private final MapView mapView;
 
-    public LevelView(Game game, Runnable onVictory, Runnable onDefeat, Runnable onTotalVictory, Runnable onBack) throws IOException {
+    public LevelView(Game game, Runnable onVictory, Runnable onDefeat, Runnable onTotalVictory) throws IOException {
         this.game = game;
         this.onVictory = onVictory;
         this.onDefeat = onDefeat;
         this.onTotalVictory = onTotalVictory;
-        this.onBack = onBack;
         this.mapView = new MapView(game.getLevel(), this::handleSlotClick);
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/level.fxml"));
         fxmlLoader.setController(this);
@@ -105,8 +103,7 @@ public class LevelView extends VBox {
         }
 
         levelLabel.textProperty().setValue("level " + game.getLevel().getLevelInt());
-
-        backBtn.setOnAction(event -> onBack.run());
+        
 
         this.updateLoop = new AnimationTimer() {
             static final long NANOSECONDS_PER_FRAME = MS_PER_FRAME * 1_000_000;

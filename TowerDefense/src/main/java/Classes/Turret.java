@@ -5,7 +5,7 @@ import java.util.ArrayList;
 public class Turret {
 
     private final TurretType type;
-    public final Coordinates position;
+    private final Coordinates position;
     private final ArrayList<Projectile> projectiles;
     private double timeSinceLastShot;
 
