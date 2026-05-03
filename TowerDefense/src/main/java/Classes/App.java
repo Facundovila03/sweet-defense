@@ -29,6 +29,8 @@ public class App extends Application {
 
     public void showMenu() throws IOException {
         game.setLevel(1);
+        SoundManager.playMusic();
+        SoundManager.setMenuVolume();
         Runnable onPlay = () -> {
             try {
                 showLevel();
