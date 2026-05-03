@@ -24,7 +24,7 @@
         <enemy type="HARD" delay="2"/>
     </enemies>
     <slots>
-        <slot x="200" y="140"/>
+        <slot x="190" y="140"/>
         <slot x="400" y="250"/>
         <slot x="620" y="300"/>
     </slots>
