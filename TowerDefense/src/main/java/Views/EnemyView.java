@@ -80,5 +80,6 @@ public class EnemyView extends Group {
         healthBarFill.setWidth(BAR_WIDTH * pct);
         healthBarFill.setX(barX);
         healthBarFill.setY(barY);
+        healthBarFill.setFill(pct > 0.5 ? Color.LIMEGREEN : pct > 0.25 ? Color.YELLOW : Color.RED);
     }
 }
