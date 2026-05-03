@@ -2,7 +2,7 @@ package Classes;
 
 public class PlayerBase extends Damageable {
 
-    public final Coordinates position;
+    private final Coordinates position;
 
     public PlayerBase(int health, Coordinates position) {
         super(health);
@@ -13,9 +13,5 @@ public class PlayerBase extends Damageable {
         takeDamage(damage);
     }
 
-    public Coordinates getPosition() {
-        return position;
-    }
 
-    
 }

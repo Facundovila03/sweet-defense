@@ -52,21 +52,12 @@ public class App extends Application {
                 showError(e);
             }
         };
-        Runnable onBack = () -> {
-            try {
-                showVictory(stage, game);
-            } catch (IOException e) {
-                showError(e);
-            }
-        };
         LevelView l = new LevelView(game, onVictory,
                 this::showDefeat,
-                this::showTotalVictory,
-                onBack
+                this::showTotalVictory
         );
 
-
-//        LevelView l = new LevelView(game, onVictory, onDefeat, onTotalVictory, onBack);
+        
         stage.setTitle("Tower Defender - Level " + game.getCurrentLevel());
         stage.getScene().setRoot(new Group(l));
     }
