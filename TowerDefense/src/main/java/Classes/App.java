@@ -28,6 +28,7 @@ public class App extends Application {
     }
 
     public void showMenu() throws IOException {
+        game.setLevel(1);
         Runnable onPlay = () -> {
             try {
                 showLevel();
