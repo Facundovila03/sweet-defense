@@ -1,18 +1,27 @@
 package Views;
 
 import Classes.Enemy;
+import javafx.scene.Group;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.paint.Color;
+import javafx.scene.shape.Rectangle;
 
 import java.util.Objects;
 
-public class EnemyView extends ImageView {
+public class EnemyView extends Group {
     private final Enemy enemy;
+    private final ImageView imageView;
+    private final Rectangle healthBarFill;
+
+    private static final double BAR_WIDTH = 36;
+    private static final double BAR_HEIGHT = 5;
+    private static final double BAR_OFFSET_Y = 6; // píxeles sobre el sprite
 
     public EnemyView(Enemy enemy) {
         this.enemy = enemy;
 
-        String spritePath;  // cambia la imagen segun que sea el enemigo
+        String spritePath;
         double size = switch (enemy.getType()) {
             case EASY -> {
                 spritePath = "/assets/hormiga_marron.png";
@@ -28,10 +37,25 @@ public class EnemyView extends ImageView {
             }
         };
 
-        this.setImage(new Image(Objects.requireNonNull(getClass().getResourceAsStream(spritePath)))); // crep que hay que verificar que si se pueda acceder y catchear el error si no se encuentra la imagen
-        this.setFitWidth(size);
-        this.setFitHeight(size);
-        this.setPreserveRatio(true);
+        imageView = new ImageView(new Image(Objects.requireNonNull(getClass().getResourceAsStream(spritePath))));
+        imageView.setFitWidth(size);
+        imageView.setFitHeight(size);
+        imageView.setPreserveRatio(true);
+
+        // fondo gris de la barra
+        Rectangle healthBarBg = new Rectangle(BAR_WIDTH, BAR_HEIGHT);
+        healthBarBg.setFill(Color.DARKGRAY);
+        healthBarBg.setArcWidth(3);
+        healthBarBg.setArcHeight(3);
+
+        // relleno verde
+        healthBarFill = new Rectangle(BAR_WIDTH, BAR_HEIGHT);
+        healthBarFill.setFill(Color.LIMEGREEN);
+        healthBarFill.setArcWidth(3);
+        healthBarFill.setArcHeight(3);
+
+        this.getChildren().addAll(imageView, healthBarBg, healthBarFill);
+        update();
     }
 
     public Enemy getEnemy() {
@@ -39,9 +63,22 @@ public class EnemyView extends ImageView {
     }
 
     public void update() {
-        this.setX(enemy.getPosition().getX() - getFitWidth() / 2);
-        this.setY(enemy.getPosition().getY() - getFitHeight() / 2);
+        double x = enemy.getPosition().getX() - imageView.getFitWidth() / 2;
+        double y = enemy.getPosition().getY() - imageView.getFitHeight() / 2;
+
+        imageView.setX(x);
+        imageView.setY(y);
+
+        double barX = x + (imageView.getFitWidth() - BAR_WIDTH) / 2;
+        double barY = y - BAR_HEIGHT - BAR_OFFSET_Y;
+
+        Rectangle bg = (Rectangle) this.getChildren().get(1);
+        bg.setX(barX);
+        bg.setY(barY);
+
+        double pct = (double) enemy.getHealth() / enemy.getMaxHealth();
+        healthBarFill.setWidth(BAR_WIDTH * pct);
+        healthBarFill.setX(barX);
+        healthBarFill.setY(barY);
     }
 }
-
-
