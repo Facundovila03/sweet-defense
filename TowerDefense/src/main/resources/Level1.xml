@@ -8,20 +8,20 @@
         <waypoint x="800" y="380"/>
     </path>
     <enemies>
-        <enemy type="EASY" delay="2"/>
-        <enemy type="EASY" delay="2"/>
-        <enemy type="EASY" delay="2"/>
-        <enemy type="EASY" delay="2"/>
-        <enemy type="EASY" delay="2"/>
-        <enemy type="EASY" delay="2"/>
-        <enemy type="EASY" delay="2"/>
-        <enemy type="MEDIUM" delay="2"/>
-        <enemy type="MEDIUM" delay="2"/>
-        <enemy type="MEDIUM" delay="2"/>
-        <enemy type="MEDIUM" delay="2"/>
-        <enemy type="HARD" delay="2"/>
-        <enemy type="HARD" delay="2"/>
-        <enemy type="HARD" delay="2"/>
+        <enemy type="HARD" delay="3.0"/>
+        <enemy type="EASY" delay="1.2"/>
+        <enemy type="EASY" delay="1.0"/>
+        <enemy type="MEDIUM" delay="2.5"/>
+        <enemy type="MEDIUM" delay="1.2"/>
+        <enemy type="MEDIUM" delay="1.2"/>
+        <enemy type="EASY" delay="0.9"/>
+        <enemy type="EASY" delay="0.9"/>
+        <enemy type="EASY" delay="0.9"/>
+        <enemy type="HARD" delay="3.5"/>
+        <enemy type="MEDIUM" delay="1.5"/>
+        <enemy type="EASY" delay="0.8"/>
+        <enemy type="HARD" delay="2.0"/>
+        <enemy type="MEDIUM" delay="1.0"/>
     </enemies>
     <slots>
         <slot x="190" y="140"/>
