@@ -22,24 +22,24 @@
     </path>
     <!--    cambiar despues-->
     <enemies>
-        <enemy type="EASY" delay="3"/>
-        <enemy type="EASY" delay="3"/>
-        <enemy type="EASY" delay="3"/>
-        <enemy type="EASY" delay="3"/>
-        <enemy type="EASY" delay="3"/>
-        <enemy type="EASY" delay="3"/>
-        <enemy type="EASY" delay="3"/>
-        <enemy type="MEDIUM" delay="3"/>
-        <enemy type="MEDIUM" delay="3"/>
-        <enemy type="MEDIUM" delay="3"/>
-        <enemy type="MEDIUM" delay="3"/>
-        <enemy type="HARD" delay="3"/>
-        <enemy type="HARD" delay="3"/>
-        <enemy type="HARD" delay="3"/>
+        <enemy type="EASY" delay="2000"/>
+        <enemy type="EASY" delay="2000"/>
+        <enemy type="EASY" delay="2000"/>
+        <enemy type="EASY" delay="2000"/>
+        <enemy type="EASY" delay="2000"/>
+        <enemy type="EASY" delay="2000"/>
+        <enemy type="EASY" delay="2000"/>
+        <enemy type="MEDIUM" delay="2000"/>
+        <enemy type="MEDIUM" delay="2000"/>
+        <enemy type="MEDIUM" delay="2000"/>
+        <enemy type="MEDIUM" delay="2000"/>
+        <enemy type="HARD" delay="2000"/>
+        <enemy type="HARD" delay="2000"/>
+        <enemy type="HARD" delay="2000"/>
     </enemies>
     <slots>
         <slot x="190" y="310"/>
-        <slot x="310" y="170"/>
-        <slot x="475" y="225"/>
+        <slot x="310" y="75"/>
+        <slot x="500" y="330"/>
     </slots>
 </level>

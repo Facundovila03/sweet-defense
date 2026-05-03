@@ -16,7 +16,9 @@ public class Projectile {
 
 
     public Projectile(Coordinates startPosition, Enemy target, int damage, int color) {
-        this.position = startPosition;
+        double startingX = startPosition.getX() - 20;
+        double startingY = startPosition.getY() - 70;
+        this.position = new Coordinates(startingX, startingY);
         this.target = target;
         this.damage = damage;
         this.color = color;
