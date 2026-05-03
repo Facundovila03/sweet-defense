@@ -47,8 +47,6 @@ public class SoundManager {
         totalWin.play();
     }
 
-    //! muscia en loop
-
     public static void playMusic() {
         String path = Objects.requireNonNull(SoundManager.class.getResource("/assets/sounds/music.mp3")).toExternalForm();
         music = new MediaPlayer(new Media(path));

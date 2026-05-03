@@ -24,7 +24,7 @@ public class VictoryView extends VBox {
         SoundManager.stopMusic();
         SoundManager.playLevelVictory();
         PauseTransition pause = new PauseTransition(Duration.seconds(3));
-        pause.setOnFinished(event -> {
+        pause.setOnFinished(_ -> {
             SoundManager.playMusic();
             onContinue.run();
         });

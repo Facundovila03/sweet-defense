@@ -39,10 +39,8 @@ public class TurretCardView extends VBox {
                     "-fx-cursor: hand;";
 
     private boolean selected = false;
-    private final TurretType turretType;
 
     public TurretCardView(TurretType type) {
-        this.turretType = type;
         this.setAlignment(Pos.CENTER);
         this.setSpacing(6);
         this.setPrefSize(140, 130);
@@ -82,18 +80,17 @@ public class TurretCardView extends VBox {
 
         DropShadow normalGlow = new DropShadow(8, Color.web("#c8845a", 0.0));
         DropShadow hoverGlow = new DropShadow(18, Color.web("#c8845a", 0.5));
-        DropShadow selectedGlow = new DropShadow(22, Color.web("#b4463c", 0.7));
 
         this.setEffect(normalGlow);
 
-        this.setOnMouseEntered(e -> {
+        this.setOnMouseEntered(_ -> {
             if (!selected) {
                 this.setStyle(HOVER_STYLE);
                 this.setEffect(hoverGlow);
             }
         });
 
-        this.setOnMouseExited(e -> {
+        this.setOnMouseExited(_ -> {
             if (!selected) {
                 this.setStyle(BASE_STYLE);
                 this.setEffect(normalGlow);
@@ -111,7 +108,6 @@ public class TurretCardView extends VBox {
             this.setEffect(new DropShadow(8, Color.web("#c8845a", 0.0)));
         }
     }
-
 
     private String formatName(String raw) {
         return raw.charAt(0) + raw.substring(1).toLowerCase();

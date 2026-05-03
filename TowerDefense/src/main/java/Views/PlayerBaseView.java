@@ -14,7 +14,6 @@ public class PlayerBaseView extends Group {
 
     private final PlayerBase base;
     private final Rectangle healthBarFill;
-    private final Rectangle sprite;
 
     private static final double BAR_WIDTH = 60;
     private static final double BAR_HEIGHT = 7;
@@ -28,13 +27,12 @@ public class PlayerBaseView extends Group {
         double x = position.getX() - W;
         double y = position.getY() - H / 2;
 
-        sprite = new Rectangle(W, H);
+        Rectangle sprite = new Rectangle(W, H);
         sprite.setX(x);
         sprite.setY(y);
         var img = new Image(Objects.requireNonNull(getClass().getResourceAsStream("/assets/base" + levelInt + ".png")));
         sprite.setFill(new ImagePattern(img));
 
-        // barra de vida: barra gris y fill verde
         Rectangle healthBarBg = new Rectangle(BAR_WIDTH, BAR_HEIGHT);
         healthBarBg.setFill(Color.DARKGRAY);
         healthBarBg.setArcWidth(3);
