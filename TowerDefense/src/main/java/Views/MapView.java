@@ -58,6 +58,7 @@ public class MapView extends Pane {
         handleEnemyUpdate();
         handleProjectileUpdate();
         playerBaseView.update();
+        playerBaseView.toFront()
     }
 
     public void handleTurretUpdate(Slot slot) {
