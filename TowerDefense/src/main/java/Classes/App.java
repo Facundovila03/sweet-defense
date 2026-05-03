@@ -39,6 +39,7 @@ public class App extends Application {
         stage.setTitle("Tower Defender");
         stage.setScene(new Scene(new Group(c), 800, 600));
         stage.sizeToScene();
+        stage.setResizable(false);
         stage.show();
     }
 
