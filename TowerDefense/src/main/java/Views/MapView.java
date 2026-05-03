@@ -31,7 +31,6 @@ public class MapView extends Pane {
         this.getChildren().add(path);
         String backgroundPath = Objects.requireNonNull(getClass().getResource("/assets/fondo" + level.getLevelInt() + ".png")).toExternalForm();
         this.setStyle("-fx-background-image: url('" + backgroundPath + "'); -fx-background-size: cover;");
-        this.setOnMouseClicked(e -> System.out.println(e.getX() + ", " + e.getY()));
         loadSlots(onSlotClick);
         PlayerBaseView pb = new PlayerBaseView(level.getWaypoints().getLast(), level.getLevelInt());
         this.getChildren().add(pb); // para que este arriba de todo, sino no se ve
