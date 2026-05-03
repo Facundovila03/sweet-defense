@@ -6,6 +6,7 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Polyline;
 
 import java.util.ArrayList;
+import java.util.Objects;
 import java.util.function.Consumer;
 
 public class MapView extends Pane {
@@ -28,13 +29,14 @@ public class MapView extends Pane {
         this.path = new Polyline(doubleCoordinates);
         path.setStroke(Color.TRANSPARENT);
         this.getChildren().add(path);
-        String backgroundPath = getClass().getResource("/assets/fondo" + level.getLevelInt() + ".png").toExternalForm();
+        String backgroundPath = Objects.requireNonNull(getClass().getResource("/assets/fondo" + level.getLevelInt() + ".png")).toExternalForm();
         this.setStyle("-fx-background-image: url('" + backgroundPath + "'); -fx-background-size: cover;");
         this.setOnMouseClicked(e -> System.out.println(e.getX() + ", " + e.getY()));
         loadSlots(onSlotClick);
+        PlayerBaseView pb = new PlayerBaseView(level.getWaypoints().getLast(), level.getLevelInt());
+        this.getChildren().add(pb); // para que este arriba de todo, sino no se ve
     }
 
-    //! el Consumer es tipo runnable pero recibe un parametro, y funciona con accept en vez de run
     private void loadSlots(Consumer<Slot> onSlotClick) {
         for (Slot s : this.level.getSlots()) {
             var sv = new SlotView(s);
