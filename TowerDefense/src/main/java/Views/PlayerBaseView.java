@@ -55,5 +55,6 @@ public class PlayerBaseView extends Group {
     public void update() {
         double pct = (double) base.getHealth() / base.getMaxHealth();
         healthBarFill.setWidth(BAR_WIDTH * pct);
+        healthBarFill.setFill(pct > 0.5 ? Color.LIMEGREEN : pct > 0.25 ? Color.YELLOW : Color.RED);
     }
 }
