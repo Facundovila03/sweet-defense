@@ -16,6 +16,7 @@ public class MapView extends Pane {
     private final ArrayList<EnemyView> enemiesOnScreen;
     private final ArrayList<ProjectileView> projectilesOnScreen;
     private final ArrayList<TurretView> turretsOnScreen;
+    private final PlayerBaseView playerBaseView;
 
     public final Polyline path;
 
@@ -32,8 +33,8 @@ public class MapView extends Pane {
         String backgroundPath = Objects.requireNonNull(getClass().getResource("/assets/fondo" + level.getLevelInt() + ".png")).toExternalForm();
         this.setStyle("-fx-background-image: url('" + backgroundPath + "'); -fx-background-size: cover;");
         loadSlots(onSlotClick);
-        PlayerBaseView pb = new PlayerBaseView(level.getWaypoints().getLast(), level.getLevelInt());
-        this.getChildren().add(pb); // para que este arriba de todo, sino no se ve
+        playerBaseView = new PlayerBaseView(level.getWaypoints().getLast(), level.getLevelInt(), level.getBase());
+        this.getChildren().add(playerBaseView);
     }
 
     private void loadSlots(Consumer<Slot> onSlotClick) {
@@ -54,11 +55,9 @@ public class MapView extends Pane {
     }
 
     public void update() {
-
         handleEnemyUpdate();
-
         handleProjectileUpdate();
-
+        playerBaseView.update();
     }
 
     public void handleTurretUpdate(Slot slot) {
@@ -76,7 +75,6 @@ public class MapView extends Pane {
     }
 
     private void handleEnemyUpdate() {
-        //-> por cda enemigo q esta vivo, lo ponemos en pantalla (renderizamos)
         var activeEnemies = level.getActiveEnemies();
         for (Enemy _ : activeEnemies) {
             if (enemiesOnScreen.size() < level.getActiveEnemies().size()) {
@@ -104,25 +102,23 @@ public class MapView extends Pane {
     }
 
     private void handleProjectileUpdate() {
-        //-> idem con balas
-        for (Slot s : level.getSlots()) { // por cada slot
+        for (Slot s : level.getSlots()) {
             if (!s.isOccupied()) continue;
-            for (Projectile p : s.getTurret().getProjectiles()) { // por cada projectil de la torreta en ESE slot
+            for (Projectile p : s.getTurret().getProjectiles()) {
                 boolean found = false;
-                for (ProjectileView pv : projectilesOnScreen) { // me fijo entre los proyectiles en pantalla si ya lo renderice
+                for (ProjectileView pv : projectilesOnScreen) {
                     if (pv.getProjectile() == p) {
                         found = true;
                         break;
                     }
                 }
-                if (!found) { // si no lo renderice lo hago
+                if (!found) {
                     var pv = new ProjectileView(p);
                     projectilesOnScreen.add(pv);
                     getChildren().add(pv);
                 }
             }
         }
-        //actualizo todos
         projectilesOnScreen.removeIf(pv -> {
             if (pv.getProjectile().isNotActive()) {
                 getChildren().remove(pv);
@@ -134,5 +130,4 @@ public class MapView extends Pane {
             pv.update();
         }
     }
-
 }
