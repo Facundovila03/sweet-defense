@@ -8,7 +8,7 @@ public class Game {
 
     public enum GameState {
         IN_PROGRESS,
-        LEVEL_VICTORY,   // si ganaste nivel n podes ir a n + 1 (para cuando termino los n niveles tenemos otro num)
+        LEVEL_VICTORY,
         TOTAL_VICTORY,
         DEFEAT
     }
@@ -22,14 +22,14 @@ public class Game {
         this.money = 100;
         this.score = 0;
         this.state = GameState.IN_PROGRESS;
-        this.level = createLevel(1);   // siempre arrancamos en easy n1 te cambie ya esto para que no pueda elegur el usuaroio
+        this.level = createLevel(1);
     }
 
 
     public void update(double dt) {
         if (state != GameState.IN_PROGRESS) return;
 
-        ArrayList<Enemy> killed = level.update(dt); // para actualizar los enemigos muerts (solo por torretas asi reclamamos recompensas)
+        ArrayList<Enemy> killed = level.update(dt);
 
         for (Enemy enemy : killed) {
             money += enemy.getReward();
@@ -97,7 +97,5 @@ public class Game {
         return state == GameState.TOTAL_VICTORY;
     }
 
-    public int getCurrentLevel() {
-        return level.getLevelInt();
-    } // este lo vamos a usar para la vista mas que nada pero si no sirve lo sacamos
+    public int getCurrentLevel() { return level.getLevelInt(); }
 }

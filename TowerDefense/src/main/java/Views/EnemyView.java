@@ -16,7 +16,7 @@ public class EnemyView extends Group {
 
     private static final double BAR_WIDTH = 36;
     private static final double BAR_HEIGHT = 5;
-    private static final double BAR_OFFSET_Y = 6; // píxeles sobre el sprite
+    private static final double BAR_OFFSET_Y = 6;
 
     public EnemyView(Enemy enemy) {
         this.enemy = enemy;
@@ -42,13 +42,11 @@ public class EnemyView extends Group {
         imageView.setFitHeight(size);
         imageView.setPreserveRatio(true);
 
-        // fondo gris de la barra
         Rectangle healthBarBg = new Rectangle(BAR_WIDTH, BAR_HEIGHT);
         healthBarBg.setFill(Color.DARKGRAY);
         healthBarBg.setArcWidth(3);
         healthBarBg.setArcHeight(3);
 
-        // relleno verde
         healthBarFill = new Rectangle(BAR_WIDTH, BAR_HEIGHT);
         healthBarFill.setFill(Color.LIMEGREEN);
         healthBarFill.setArcWidth(3);

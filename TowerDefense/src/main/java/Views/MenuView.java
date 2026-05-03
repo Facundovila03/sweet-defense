@@ -32,12 +32,8 @@ public class MenuView extends VBox {
     private void initialize() {
         styleImageButton(this.exitBtn, "/assets/exitButtn.png");
         styleImageButton(this.playBtn, "/assets/playBttn.png");
-        playBtn.setOnAction(e -> {
-            onPlay.run();
-        });
-        exitBtn.setOnAction(e -> {
-            Platform.exit();
-        });
+        playBtn.setOnAction(_ -> onPlay.run());
+        exitBtn.setOnAction(_ -> Platform.exit());
     }
 
     private void styleImageButton(Button btn, String imagePath) {
@@ -50,9 +46,9 @@ public class MenuView extends VBox {
         btn.setGraphic(imgView);
         btn.setText("");
         btn.setStyle("-fx-background-color: transparent; -fx-border-color: transparent; -fx-padding: 0;");
-        btn.setOnMouseEntered(e -> imgView.setOpacity(0.8));
-        btn.setOnMouseExited(e -> imgView.setOpacity(1.0));
-        btn.setOnMousePressed(e -> imgView.setOpacity(0.6));
-        btn.setOnMouseReleased(e -> imgView.setOpacity(1.0));
+        btn.setOnMouseEntered(_ -> imgView.setOpacity(0.8));
+        btn.setOnMouseExited(_ -> imgView.setOpacity(1.0));
+        btn.setOnMousePressed(_ -> imgView.setOpacity(0.6));
+        btn.setOnMouseReleased(_ -> imgView.setOpacity(1.0));
     }
 }

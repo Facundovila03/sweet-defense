@@ -59,11 +59,7 @@ public class Turret {
     }
 
     private Projectile createProjectile(Enemy target) {
-        if (type == TurretType.STRONG) {
-            return new Projectile(position, target, getDamage(), 1);
-        } else {
-            return new Projectile(position, target, getDamage(), 0);
-        }
+        return new Projectile(position, target, getDamage(), type.getProjectileColor());
     }
 
     public int getRange() {
@@ -78,9 +74,7 @@ public class Turret {
         return type.getDamage();
     }
 
-    public int getCost() {
-        return type.getCost();
-    }
+    public int getCost() { return type.getCost(); }
 
     public int getSprite() {
         return type.getSprite();

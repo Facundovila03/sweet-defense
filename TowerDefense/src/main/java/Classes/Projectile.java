@@ -8,8 +8,8 @@ public class Projectile {
     private static final double SPEED = 5.0;
 
     private Coordinates position;
-    public Enemy target;
-    public int color;           // @facu esto es una asignacion para la vista, segun el color la vista sabe que danio y speed tiene la bala, los colores van de 0 a 1 las torretas potentes tienen color (1) != al de las otras...
+    private final Enemy target;
+    private final int color;    // @facu esto es una asignacion para la vista, segun el color la vista sabe que danio y speed tiene la bala, los colores van de 0 a 1 las torretas potentes tienen color (1) != al de las otras...
 
     private boolean active;        // false = ya impacto o salio del mapa
     private final int damage;      // danio que aplica al impactar

@@ -74,7 +74,7 @@ public class LevelView extends VBox {
         if (game.isLevelWon()) {
             updateLoop.stop();
             onVictory.run();
-        } else if (game.isDefeated()) { // tell dont ask, que haga la comparacion la clase, no nosotros
+        } else if (game.isDefeated()) { // tell dont ask, que haga la comparación la clase, no nosotros
             updateLoop.stop();
             onDefeat.run();
         } else if (game.isTotalVictory()) {

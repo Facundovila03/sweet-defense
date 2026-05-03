@@ -40,7 +40,7 @@ public class MapView extends Pane {
     private void loadSlots(Consumer<Slot> onSlotClick) {
         for (Slot s : this.level.getSlots()) {
             var sv = new SlotView(s);
-            sv.setOnMouseClicked(e -> onSlotClick.accept(s));
+            sv.setOnMouseClicked(_ -> onSlotClick.accept(s));
             getChildren().add(sv);
         }
     }

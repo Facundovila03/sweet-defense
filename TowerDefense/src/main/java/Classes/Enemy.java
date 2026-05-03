@@ -89,8 +89,3 @@ public class Enemy extends Damageable {
         return type.getReward();
     }
 }
-
-// saco isAlive pq la hereda del padre (damageable) --> la teniamos duplicada
-// agrego en su lugar un campo bool que nos permita saber si llego a base o no (el enemigo):
-//      - si es false murio por torreta --> debemos recibir la rempensa (monedas + puntos)
-//      - si es true llego a la base --> debemos recibir su danio :(

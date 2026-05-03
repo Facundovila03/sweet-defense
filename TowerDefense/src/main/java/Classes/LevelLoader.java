@@ -20,7 +20,7 @@ public class LevelLoader {
         // abrir archivo
         var inputValidation = Level.class.getResourceAsStream("/" + filename);
         var inputParser = Level.class.getResourceAsStream("/" + filename);
-        if (inputParser == null) throw new Exception("No se encontro el archivo: " + filename);
+        if (inputParser == null) throw new Exception("No se encontró el archivo: " + filename);
 
         SchemaFactory schemaFactory = SchemaFactory.newInstance(XMLConstants.W3C_XML_SCHEMA_NS_URI);
         Schema schema = schemaFactory.newSchema(LevelLoader.class.getResource("/level.xsd"));
@@ -38,7 +38,7 @@ public class LevelLoader {
         int lvlInt = Integer.parseInt(root.getAttribute("id"));
 
 
-        //? lista de waypoints
+        //? Lista de waypoints
         var waypoints = availableWaypoints(doc);
 
         //? Lista de enemigos
@@ -82,8 +82,8 @@ public class LevelLoader {
             Element e = (Element) slotsNodes.item(i);
             double posX = Double.parseDouble(e.getAttribute("x"));
             double posY = Double.parseDouble(e.getAttribute("y"));
-            var coord = new Coordinates(posX, posY);
-            slots.add(new Slot(coord));
+            var coordinate = new Coordinates(posX, posY);
+            slots.add(new Slot(coordinate));
         }
         return slots;
     }

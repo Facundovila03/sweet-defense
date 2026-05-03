@@ -14,9 +14,6 @@ public class TurretView extends Rectangle {
         super(35, 70);
         var position = turret.getPosition();
         this.turret = turret;
-        double slotSize = 70;
-        double turretW = 50;
-        double turretH = 70;
         this.setX(position.getX() - 20);
         this.setY(position.getY() - 70);
 
