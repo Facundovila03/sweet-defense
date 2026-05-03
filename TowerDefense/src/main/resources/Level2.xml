@@ -17,20 +17,20 @@
     </path>
     <!--    cambiar despues:-->
     <enemies>
-        <enemy type="EASY" delay="2000"/>
-        <enemy type="EASY" delay="2000"/>
-        <enemy type="EASY" delay="2000"/>
-        <enemy type="MEDIUM" delay="2000"/>
-        <enemy type="MEDIUM" delay="2000"/>
-        <enemy type="MEDIUM" delay="2000"/>
-        <enemy type="MEDIUM" delay="2000"/>
-        <enemy type="MEDIUM" delay="2000"/>
-        <enemy type="MEDIUM" delay="2000"/>
-        <enemy type="MEDIUM" delay="2000"/>
-        <enemy type="MEDIUM" delay="2000"/>
-        <enemy type="HARD" delay="2000"/>
-        <enemy type="HARD" delay="2000"/>
-        <enemy type="HARD" delay="2000"/>
+        <enemy type="EASY" delay="2"/>
+        <enemy type="EASY" delay="2"/>
+        <enemy type="EASY" delay="2"/>
+        <enemy type="MEDIUM" delay="2"/>
+        <enemy type="MEDIUM" delay="2"/>
+        <enemy type="MEDIUM" delay="2"/>
+        <enemy type="MEDIUM" delay="2"/>
+        <enemy type="MEDIUM" delay="2"/>
+        <enemy type="MEDIUM" delay="2"/>
+        <enemy type="MEDIUM" delay="2"/>
+        <enemy type="MEDIUM" delay="2"/>
+        <enemy type="HARD" delay="2"/>
+        <enemy type="HARD" delay="2"/>
+        <enemy type="HARD" delay="2"/>
     </enemies>
     <slots>
         <slot x="215" y="326"/>
