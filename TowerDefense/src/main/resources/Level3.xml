@@ -40,6 +40,7 @@
     <slots>
         <slot x="190" y="310"/>
         <slot x="310" y="75"/>
+        <slot x="480" y="330"/>
         <slot x="500" y="330"/>
     </slots>
 </level>

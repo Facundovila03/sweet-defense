@@ -15,7 +15,6 @@
         <waypoint x="580" y="225"/>
         <waypoint x="800" y="225"/>
     </path>
-    <!--    cambiar despues:-->
     <enemies>
         <enemy type="EASY" delay="2"/>
         <enemy type="EASY" delay="2"/>
@@ -33,6 +32,7 @@
         <enemy type="HARD" delay="2"/>
     </enemies>
     <slots>
+        <slot x="80" y="326"/>
         <slot x="215" y="326"/>
         <slot x="370" y="257"/>
         <slot x="620" y="150"/>
