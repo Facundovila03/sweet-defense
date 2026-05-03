@@ -12,12 +12,15 @@ public class Coordinates {
     public void setX(int newX) {
         this.x = newX;
     }
+
     public void setY(int newY) {
         this.y = newY;
     }
+
     public double getX() {
         return this.x;
     }
+
     public double getY() {
         return this.y;
     }
@@ -38,5 +41,9 @@ public class Coordinates {
         double newX = this.x + constant;
         double newY = this.y + constant;
         return new Coordinates(newX, newY);
+    }
+
+    public Coordinates getPosition() {
+        return null;
     }
 }

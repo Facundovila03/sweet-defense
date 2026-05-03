@@ -12,4 +12,10 @@ public class PlayerBase extends Damageable {
     public void receiveDamage(int damage) {
         takeDamage(damage);
     }
+
+    public Coordinates getPosition() {
+        return position;
+    }
+
+    
 }
