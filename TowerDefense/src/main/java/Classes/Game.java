@@ -67,7 +67,6 @@ public class Game {
         try {
             return LevelLoader.load("Level" + levelInt + ".xml");
         } catch (Exception e) {
-            System.out.println("ERROR cargando nivel: " + e.getMessage());
             e.printStackTrace();
             throw new IOException("Error cargando el nivel: " + e.getMessage());
         }

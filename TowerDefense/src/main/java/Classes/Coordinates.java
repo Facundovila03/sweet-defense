@@ -42,8 +42,5 @@ public class Coordinates {
         double newY = this.y + constant;
         return new Coordinates(newX, newY);
     }
-
-    public Coordinates getPosition() {
-        return null;
-    }
+    
 }

@@ -11,7 +11,6 @@ public class PlayerBaseView extends Rectangle {
 
     public PlayerBaseView(Coordinates position, int levelInt) {
         super(75, 75);
-        System.out.println("Base en: " + position.getX() + ", " + position.getY()); // ← coordenadas
         this.setX(position.getX() - getWidth());
         this.setY(position.getY() - getHeight() / 2);
 
