@@ -74,9 +74,7 @@ public class Turret {
         return type.getDamage();
     }
 
-    public int getCost() {
-        return type.getCost();
-    }
+    public int getCost() { return type.getCost(); }
 
     public int getSprite() {
         return type.getSprite();
