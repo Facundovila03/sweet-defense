@@ -108,4 +108,6 @@ public class Level {
     public ArrayList<Coordinates> getWaypoints() {
         return waypoints;
     }
+
+    public PlayerBase getBase() { return base; }
 }

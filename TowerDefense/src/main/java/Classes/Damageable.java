@@ -4,10 +4,12 @@ public class Damageable {
 
     private int health;
     private boolean isAlive;
+    private final int maxHealth;
 
     public Damageable(int health) {
         this.health = health;
         this.isAlive = true;
+        this.maxHealth = health;
     }
 
     public void takeDamage(int damage) {
@@ -32,4 +34,6 @@ public class Damageable {
     public void setAlive(boolean alive) {
         isAlive = alive;
     }
+
+    public int getMaxHealth() { return maxHealth; }
 }
