@@ -3,7 +3,7 @@ package Classes;
 public class Projectile {
 
     private static final double GAME_WIDTH = 800;
-    private static final double GAME_HEIGHT = 600;
+    private static final double GAME_HEIGHT = 430;
     private static final double HIT_RADIUS = 20.0;
     private static final double SPEED = 5.0;
 

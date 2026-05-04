@@ -80,7 +80,8 @@ public class LevelView extends VBox {
         }
     }
 
-    public void initialize() {
+    @FXML
+    private void initialize() {
 
         shop.setAlignment(javafx.geometry.Pos.CENTER);
         shop.setSpacing(20);
@@ -89,7 +90,7 @@ public class LevelView extends VBox {
             TurretCardView card = new TurretCardView(t);
             turretCards.add(card);
 
-            card.setOnMouseClicked(e -> {
+            card.setOnMouseClicked(_ -> {
                 selectedTurret = t;
                 for (TurretCardView c : turretCards) {
                     c.setSelected(c == card);

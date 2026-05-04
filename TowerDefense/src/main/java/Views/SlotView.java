@@ -20,7 +20,6 @@ public class SlotView extends Rectangle {
         this.setX(position.getX() - getWidth() / 2);
         Image img = new Image(Objects.requireNonNull(getClass().getResourceAsStream("/assets/slot.png")));
         this.setFill(new ImagePattern(img));
-//        this.setOpacity(0.5);
     }
 
     public Slot getSlot() {

@@ -77,14 +77,12 @@ public class MapView extends Pane {
 
     private void handleEnemyUpdate() {
         var activeEnemies = level.getActiveEnemies();
-        for (Enemy _ : activeEnemies) {
-            if (enemiesOnScreen.size() < activeEnemies.size()) {
-                Enemy nuevo = activeEnemies.getLast();
-                EnemyView ev = new EnemyView(nuevo);
-                enemiesOnScreen.add(ev);
-                SoundManager.playEnemySpawn();
-                this.getChildren().add(ev);
-            }
+        if (enemiesOnScreen.size() < activeEnemies.size()) {
+            Enemy nuevo = activeEnemies.getLast();
+            EnemyView ev = new EnemyView(nuevo);
+            enemiesOnScreen.add(ev);
+            SoundManager.playEnemySpawn();
+            this.getChildren().add(ev);
         }
         enemiesOnScreen.removeIf(ev -> {
             if (ev.getEnemy().isNotAlive()) {
