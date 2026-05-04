@@ -62,13 +62,17 @@ public class Turret {
         return new Projectile(position, target, getDamage(), type.getProjectileColor());
     }
 
-    public int getRange() { return type.getRange(); }
+    public int getRange() {
+        return type.getRange();
+    }
 
-    public double getBulletRate() { return type.getBulletRate(); }
+    public double getBulletRate() {
+        return type.getBulletRate();
+    }
 
-    public int getDamage() { return type.getDamage(); }
-
-    public int getCost() { return type.getCost(); }
+    public int getDamage() {
+        return type.getDamage();
+    }
 
     public int getSprite() {
         return type.getSprite();

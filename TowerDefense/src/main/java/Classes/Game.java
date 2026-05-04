@@ -25,7 +25,6 @@ public class Game {
         this.level = null;
     }
 
-
     public void update(double dt) {
         if (state != GameState.IN_PROGRESS) return;
 
@@ -72,7 +71,6 @@ public class Game {
         }
     }
 
-
     public Level getLevel() {
         return level;
     }
@@ -97,5 +95,7 @@ public class Game {
         return state == GameState.TOTAL_VICTORY;
     }
 
-    public int getCurrentLevel() { return level.getLevelInt(); }
+    public int getCurrentLevel() {
+        return level.getLevelInt();
+    }
 }

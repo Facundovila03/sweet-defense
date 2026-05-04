@@ -8,7 +8,6 @@ public class Enemy extends Damageable {
     private boolean reachedBase;
     private int currentWaypoint;
     private Coordinates position;
-
     private final double delay;
 
     public Enemy(EnemyType type, double delay) {

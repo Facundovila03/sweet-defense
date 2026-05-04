@@ -45,7 +45,7 @@ public class Level {
 
         for (Enemy enemy : activeEnemies) {
             if (enemy.hasReachedBase()) {
-                base.receiveDamage(enemy.getDamage());
+                base.takeDamage(enemy.getDamage());
             }
         }
 
@@ -108,5 +108,7 @@ public class Level {
         return waypoints;
     }
 
-    public PlayerBase getBase() { return base; }
+    public PlayerBase getBase() {
+        return base;
+    }
 }
