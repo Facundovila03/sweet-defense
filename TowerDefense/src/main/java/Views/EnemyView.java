@@ -27,13 +27,13 @@ public class EnemyView extends Group {
                 spritePath = "/assets/hormiga_marron.png";
                 yield 45;
             }
+            case MEDIUM -> {
+                spritePath = "/assets/hormiga_negra.png";
+                yield 50;
+            }
             case HARD -> {
                 spritePath = "/assets/hormiga_roja.png";
                 yield 55;
-            }
-            default -> {
-                spritePath = "/assets/hormiga_negra.png";
-                yield 50;
             }
         };
 

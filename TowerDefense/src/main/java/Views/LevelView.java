@@ -6,7 +6,6 @@ import Classes.TurretType;
 import javafx.animation.AnimationTimer;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
@@ -39,8 +38,6 @@ public class LevelView extends VBox {
     private HBox shop;
     @FXML
     private Pane map;
-    @FXML
-    private Button backBtn;
 
     private final MapView mapView;
 
@@ -83,7 +80,8 @@ public class LevelView extends VBox {
         }
     }
 
-    public void initialize() {
+    @FXML
+    private void initialize() {
 
         shop.setAlignment(javafx.geometry.Pos.CENTER);
         shop.setSpacing(20);
@@ -92,7 +90,7 @@ public class LevelView extends VBox {
             TurretCardView card = new TurretCardView(t);
             turretCards.add(card);
 
-            card.setOnMouseClicked(e -> {
+            card.setOnMouseClicked(_ -> {
                 selectedTurret = t;
                 for (TurretCardView c : turretCards) {
                     c.setSelected(c == card);

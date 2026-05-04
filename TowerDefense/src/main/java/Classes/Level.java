@@ -70,7 +70,6 @@ public class Level {
                 activeEnemies.remove(i);
             }
         }
-
         return killedByTurret;
     }
 

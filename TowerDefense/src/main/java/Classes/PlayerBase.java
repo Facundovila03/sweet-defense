@@ -2,11 +2,8 @@ package Classes;
 
 public class PlayerBase extends Damageable {
 
-    private final Coordinates position;
-
-    public PlayerBase(int health, Coordinates position) {
+    public PlayerBase(int health) {
         super(health);
-        this.position = position;
     }
 
     public void receiveDamage(int damage) {

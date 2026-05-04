@@ -12,24 +12,18 @@ import java.io.IOException;
 import java.util.Objects;
 
 public class MenuView extends VBox {
+
     @FXML
     private Button playBtn;
     @FXML
     private Button exitBtn;
 
-    private final Runnable onPlay;
-
     public MenuView(Runnable onPlay) throws IOException {
-        this.onPlay = onPlay;
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/menu.fxml"));
         fxmlLoader.setController(this);
         VBox root = fxmlLoader.load();
         this.getChildren().add(root);
 
-    }
-
-    @FXML
-    private void initialize() {
         styleImageButton(this.exitBtn, "/assets/exitButtn.png");
         styleImageButton(this.playBtn, "/assets/playBttn.png");
         playBtn.setOnAction(_ -> onPlay.run());

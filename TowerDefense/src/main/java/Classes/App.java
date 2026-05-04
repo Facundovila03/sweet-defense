@@ -18,8 +18,6 @@ public class App extends Application {
     public void start(Stage stage) throws IOException {
         this.stage = stage;
         this.game = new Game();
-        SoundManager.playMusic();
-        SoundManager.setMenuVolume();
         try {
             showMenu();
         } catch (Exception e) {
@@ -27,7 +25,7 @@ public class App extends Application {
         }
     }
 
-    public void showMenu() throws IOException {
+    private void showMenu() throws IOException {
         game.setLevel(1);
         SoundManager.playMusic();
         SoundManager.setMenuVolume();
