@@ -32,6 +32,8 @@ Sweet Defense es un juego de Tower Defense desarrollado en Java con JavaFX. El j
 2. Abrir el proyecto en **IntelliJ IDEA**.
 3. Asegurarse de tener configurado **Java** y **Maven**.
 4. Ejecutar la configuración **`javafx:run`** desde el botón Run de IntelliJ.
+
+
 Si no tenemos la configuración, podemos correr directamente desde la terminal:
 1. Debemos tener instalado Maven:
 ```
