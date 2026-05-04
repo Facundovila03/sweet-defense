@@ -41,8 +41,8 @@ Sweet Defence es un juego de Tower Defense desarrollado en Java con JavaFX. El j
 Evitar que las hormigas lleguen a tu base. Si la base pierde toda su vida, se pierde el nivel.
 
 #### Controles
-- **Click en una tarjeta de torreta** (barra inferior / shop) → selecciona el tipo de torreta a colocar.
-- **Click en un slot del mapa** (manchas de miel) → instala la torreta seleccionada en ese slot (si se tiene suficiente dinero).
+- **Clic en una tarjeta de torreta** (barra inferior / shop) → selecciona el tipo de torreta a colocar.
+- **Clic en un slot del mapa** (manchas de miel) → instala la torreta seleccionada en ese slot (si se tiene suficiente dinero).
 
 #### Dinámica
 - Al iniciar cada nivel se tiene una cantidad fija de dinero.
@@ -55,20 +55,20 @@ Evitar que las hormigas lleguen a tu base. Si la base pierde toda su vida, se pi
 
 #### Tipos de enemigos
 
-| Enemigo | Daño | Recompensa | Velocidad |
-|---------|---------------|------------|-----------|
-| Fácil (marrón) | 1 | 10 monedas | Lenta |
-| Medio (negro) | 2 | 20 monedas | Media |
-| Difícil (rojo) | 3 | 30 monedas | Rápida |
+| Enemigo         | Daño | Recompensa | Velocidad |
+|-----------------|------|------------|-----------|
+| Fácil (marrón)  | 1    | 10 monedas | Lenta     |
+| Medio (negro)   | 2    | 20 monedas | Media     |
+| Difícil (rojo)  | 3    | 30 monedas | Rápida    |
 
 #### Tipos de torretas
 
-| Torreta | Costo | Daño | Alcance |
-|---------|-------|------|-----|
-| Simple | $50 | 1 | 100 |
-| Rápida | $75 | 1 | 100 |
-| Fuerte | $100 | 2 | 100 |
-| Distante | $125 | 1 | 200 |
+| Torreta  | Costo | Daño   | Alcance |
+|----------|-------|--------|---------|
+| Simple   | $50   | 1      | 100     |
+| Rápida   | $75   | 1      | 100     |
+| Fuerte   | $100  | 2      | 100     |
+| Distante | $125  | 1      | 200     |
 
 ---
 
