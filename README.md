@@ -136,7 +136,7 @@ Este proyecto utiliza los siguientes recursos con derechos de autor:
 ### Videos Complementarios:
 
 - Facundo Vila:
-  - youtube: 
+  - youtube: https://youtu.be/i2G92Ls9Mf8
   - drive: 
 
 - Maria Carolina Pizzul:
