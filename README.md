@@ -11,8 +11,8 @@
 **Docente/Corrector:** Diego Essaya
 
 **Integrantes:**
-- Facundo Villa: 113308
-- Carolina Pizzul: 113244
+- Facundo Vila: 113308
+- Maria Carolina Pizzul: 113244
 
 ---
 
@@ -130,3 +130,15 @@ Este proyecto utiliza los siguientes recursos con derechos de autor:
 *   https://pixabay.com/sound-effects/film-special-effects-marimba-lose-250960/
 *   https://pixabay.com/sound-effects/musical-marimba-win-b-2-209675/
 *   https://freesound.org/people/Kronek9/sounds/662982/
+
+---
+
+### Videos Complementarios:
+
+- Facundo Vila:
+  - youtube: 
+  - drive: 
+
+- Maria Carolina Pizzul:
+  - youtube: https://youtu.be/vt7Bmd7z4Uo
+  - drive: https://drive.google.com/file/d/1XXhUmG1godmfZA1lr9ywH8dQJquSXaID/view?usp=sharing
