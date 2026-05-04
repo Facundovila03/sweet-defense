@@ -34,20 +34,20 @@ public class LevelLoader {
         doc.getDocumentElement().normalize();
         Element root = doc.getDocumentElement();
 
-        int money = Integer.parseInt(root.getAttribute("money")); // traigo la plata del xml
+        int money = Integer.parseInt(root.getAttribute("money"));
         int lvlInt = Integer.parseInt(root.getAttribute("id"));
 
 
-        //? Lista de waypoints
+        // Lista de waypoints
         var waypoints = availableWaypoints(doc);
 
-        //? Lista de enemigos
+        // Lista de enemigos
         var enemies = availableEnemies(doc);
 
-        //? Lista de slots disponibles
+        // Lista de slots disponibles
         var slots = availableSlots(doc);
 
-        PlayerBase base = new PlayerBase(10, waypoints.getLast());
+        PlayerBase base = new PlayerBase(10);
         return new Level(waypoints, enemies, slots, base, lvlInt, money);
     }
 

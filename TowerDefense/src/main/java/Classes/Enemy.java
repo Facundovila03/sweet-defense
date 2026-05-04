@@ -31,7 +31,7 @@ public class Enemy extends Damageable {
         this.move(dt, waypoints);
     }
 
-    public void move(double dt, ArrayList<Coordinates> waypoints) {
+    private void move(double dt, ArrayList<Coordinates> waypoints) {
         if (currentWaypoint >= waypoints.size() - 1) {
             reachBase();
             return;

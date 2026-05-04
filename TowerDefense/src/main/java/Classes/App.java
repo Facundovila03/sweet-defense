@@ -27,7 +27,7 @@ public class App extends Application {
         }
     }
 
-    public void showMenu() throws IOException {
+    private void showMenu() throws IOException {
         game.setLevel(1);
         SoundManager.playMusic();
         SoundManager.setMenuVolume();

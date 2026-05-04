@@ -1,8 +1,6 @@
 package Views;
 
 import javafx.animation.PauseTransition;
-import javafx.event.ActionEvent;
-import javafx.event.EventHandler;
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
@@ -26,15 +24,11 @@ public class DefeatView extends VBox {
         SoundManager.stopMusic();
         SoundManager.playDefeat();
         PauseTransition pause = new PauseTransition(Duration.seconds(3));
-        pause.setOnFinished(new EventHandler<ActionEvent>() {
-            @Override
-            public void handle(ActionEvent event) {
-                SoundManager.playMusic();
-                onBackToMenu.run();
-            }
+        pause.setOnFinished(_ -> {
+            SoundManager.playMusic();
+            onBackToMenu.run();
         });
         pause.play();
-
     }
 
     private Label createTitleLabel(String text, Font font) {

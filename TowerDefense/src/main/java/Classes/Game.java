@@ -18,11 +18,11 @@ public class Game {
     private int score;
     private GameState state;
 
-    public Game() throws IOException {
+    public Game() {
         this.money = 100;
         this.score = 0;
         this.state = GameState.IN_PROGRESS;
-        this.level = createLevel(1);
+        this.level = null;
     }
 
 
