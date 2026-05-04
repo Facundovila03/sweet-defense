@@ -16,13 +16,13 @@
 
 ---
 
-## 🍬 Sweet Defence 🍬
+## 🍬 Sweet Defense 🍬
 
 ---
 
 ### Descripción
 
-Sweet Defence es un juego de Tower Defense desarrollado en Java con JavaFX. El jugador debe defender sus dulces bases de oleadas de hormigas colocando torretas estratégicamente en los slots disponibles del mapa. El juego cuenta con 3 niveles de dificultad creciente, 4 tipos de torretas y 3 tipos de enemigos.
+Sweet Defense es un juego de Tower Defense desarrollado en Java con JavaFX. El jugador debe defender sus dulces bases de oleadas de hormigas colocando torretas estratégicamente en los slots disponibles del mapa. El juego cuenta con 3 niveles de dificultad creciente, 4 tipos de torretas y 3 tipos de enemigos.
 
 ---
 
@@ -32,10 +32,13 @@ Sweet Defence es un juego de Tower Defense desarrollado en Java con JavaFX. El j
 2. Abrir el proyecto en **IntelliJ IDEA**.
 3. Asegurarse de tener configurado **Java** y **Maven**.
 4. Ejecutar la configuración **`javafx:run`** desde el botón Run de IntelliJ.
-
----
-
-### Instrucciones de juego
+Si no tenemos la configuración, podemos correr directamente desde la terminal:
+1. Debemos tener instalado Maven:
+```
+MacOs: brew install maven
+Linux: sudo apt install maven
+```
+2. Corremos el comando `mvn javafx:run`
 
 #### Objetivo
 Evitar que las hormigas lleguen a tu base. Si la base pierde toda su vida, se pierde el nivel.
