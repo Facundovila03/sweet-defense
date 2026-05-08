@@ -9,7 +9,6 @@ public class Coordinates {
         this.y = y;
     }
 
-
     public double getX() {
         return this.x;
     }
@@ -23,4 +22,14 @@ public class Coordinates {
         double dy = this.y - other.getY();
         return Math.sqrt(dx * dx + dy * dy);
     }
+
+    public Coordinates moveTowards(Coordinates target, double advance) {
+        double distance = this.distance(target);
+        double dx = target.getX() - this.getX();
+        double dy = target.getY() - this.getY();
+        double nx = dx / distance;
+        double ny = dy / distance;
+        return new Coordinates(this.getX() + nx * advance, this.getY() + ny * advance);
+    }
+
 }

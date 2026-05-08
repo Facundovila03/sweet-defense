@@ -50,11 +50,7 @@ public class Enemy implements Damageable {
                 reachBase();
             }
         } else {
-            double dx = nextWaypoint.getX() - position.getX();
-            double dy = nextWaypoint.getY() - position.getY();
-            double nx = dx / distance;
-            double ny = dy / distance;
-            position = new Coordinates(position.getX() + nx * advance, position.getY() + ny * advance);
+            position = position.moveTowards(nextWaypoint, advance);
         }
     }
 
