@@ -1,4 +1,4 @@
-package Classes;
+package Models;
 
 import java.util.ArrayList;
 

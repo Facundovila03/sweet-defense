@@ -1,4 +1,4 @@
-package Classes;
+package Models;
 
 public class Coordinates {
     private final double x;
@@ -10,9 +10,13 @@ public class Coordinates {
     }
 
 
-    public double getX() { return this.x; }
+    public double getX() {
+        return this.x;
+    }
 
-    public double getY() { return this.y; }
+    public double getY() {
+        return this.y;
+    }
 
     public double distance(Coordinates other) {
         double dx = this.x - other.getX();

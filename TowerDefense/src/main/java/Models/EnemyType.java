@@ -1,4 +1,4 @@
-package Classes;
+package Models;
 
 public enum EnemyType {
     EASY(1, 1, 40.0, 10),

@@ -1,7 +1,7 @@
 package Views;
 
-import Classes.Coordinates;
-import Classes.PlayerBase;
+import Models.Coordinates;
+import Models.PlayerBase;
 import javafx.scene.Group;
 import javafx.scene.image.Image;
 import javafx.scene.paint.Color;

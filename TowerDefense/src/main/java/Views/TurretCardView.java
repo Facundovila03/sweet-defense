@@ -1,6 +1,6 @@
 package Views;
 
-import Classes.TurretType;
+import Models.TurretType;
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
 import javafx.scene.effect.DropShadow;

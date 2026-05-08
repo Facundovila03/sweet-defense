@@ -1,4 +1,4 @@
-package Classes;
+package Models;
 
 public enum TurretType {
     SIMPLE(100, 2.0, 1, 50, 0, 0),
@@ -22,15 +22,27 @@ public enum TurretType {
         this.projectileColor = projectileColor;
     }
 
-    public int getRange() { return range; }
+    public int getRange() {
+        return range;
+    }
 
-    public double getBulletRate() { return bulletRate; }
+    public double getBulletRate() {
+        return bulletRate;
+    }
 
-    public int getDamage() { return damage; }
+    public int getDamage() {
+        return damage;
+    }
 
-    public int getSprite() { return sprite; }
+    public int getSprite() {
+        return sprite;
+    }
 
-    public int getCost() { return cost; }
+    public int getCost() {
+        return cost;
+    }
 
-    public int getProjectileColor() { return projectileColor;}
+    public int getProjectileColor() {
+        return projectileColor;
+    }
 }

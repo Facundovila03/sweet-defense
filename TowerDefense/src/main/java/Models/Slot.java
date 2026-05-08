@@ -1,4 +1,4 @@
-package Classes;
+package Models;
 
 public class Slot {
 
@@ -15,7 +15,9 @@ public class Slot {
         return turret != null;
     }
 
-    public void installTurret(Turret newTurret) { this.turret = newTurret; }
+    public void installTurret(Turret newTurret) {
+        this.turret = newTurret;
+    }
 
     public Turret getTurret() {
         return turret;

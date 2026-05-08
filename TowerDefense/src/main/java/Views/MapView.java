@@ -1,6 +1,6 @@
 package Views;
 
-import Classes.*;
+import Models.*;
 import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Polyline;

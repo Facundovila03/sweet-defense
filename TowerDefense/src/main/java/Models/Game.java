@@ -1,4 +1,4 @@
-package Classes;
+package Models;
 
 import org.xml.sax.SAXException;
 

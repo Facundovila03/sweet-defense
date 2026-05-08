@@ -1,7 +1,7 @@
 package Views;
 
-import Classes.Coordinates;
-import Classes.Slot;
+import Models.Coordinates;
+import Models.Slot;
 import javafx.scene.image.Image;
 import javafx.scene.paint.ImagePattern;
 import javafx.scene.shape.Rectangle;

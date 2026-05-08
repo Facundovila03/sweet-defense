@@ -1,8 +1,8 @@
 package Views;
 
-import Classes.Game;
-import Classes.Slot;
-import Classes.TurretType;
+import Models.Game;
+import Models.Slot;
+import Models.TurretType;
 import javafx.animation.AnimationTimer;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -101,7 +101,7 @@ public class LevelView extends VBox {
         }
 
         levelLabel.textProperty().setValue("level " + game.getLevel().getLevelInt());
-        
+
 
         this.updateLoop = new AnimationTimer() {
             static final long NANOSECONDS_PER_FRAME = MS_PER_FRAME * 1_000_000;

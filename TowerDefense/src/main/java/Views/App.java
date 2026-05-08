@@ -1,6 +1,6 @@
 package Views;
 
-import Classes.Game;
+import Models.Game;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.scene.Group;
