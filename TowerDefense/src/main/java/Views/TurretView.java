@@ -14,8 +14,8 @@ public class TurretView extends Rectangle {
         super(35, 70);
         var position = turret.getPosition();
         this.turret = turret;
-        this.setX(position.getX() - 20);
-        this.setY(position.getY() - 70);
+        this.setX(position.x() - 20);
+        this.setY(position.y() - 70);
 
         var img = new Image(Objects.requireNonNull(getClass().getResourceAsStream("/assets/raid" + turret.getSprite() + ".png")));
         this.setFill(new ImagePattern(img));

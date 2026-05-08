@@ -16,8 +16,8 @@ public class SlotView extends Rectangle {
         super(70, 70);
         this.slot = slot;
         Coordinates position = slot.getPosition();
-        this.setY(position.getY() - getHeight() / 2);
-        this.setX(position.getX() - getWidth() / 2);
+        this.setY(position.y() - getHeight() / 2);
+        this.setX(position.x() - getWidth() / 2);
         Image img = new Image(Objects.requireNonNull(getClass().getResourceAsStream("/assets/slot.png")));
         this.setFill(new ImagePattern(img));
     }

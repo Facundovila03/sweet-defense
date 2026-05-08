@@ -48,8 +48,8 @@ public class MapView extends Pane {
     private double[] toDoubleArray(ArrayList<Coordinates> waypoints) {
         double[] res = new double[waypoints.size() * 2];
         for (int i = 0; i < waypoints.size(); i++) {
-            res[i * 2] = waypoints.get(i).getX();
-            res[i * 2 + 1] = waypoints.get(i).getY();
+            res[i * 2] = waypoints.get(i).x();
+            res[i * 2 + 1] = waypoints.get(i).y();
         }
         return res;
     }

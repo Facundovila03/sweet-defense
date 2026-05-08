@@ -7,40 +7,19 @@ import javafx.scene.image.ImageView;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 
-import java.util.Objects;
-
 public class EnemyView extends Group {
     private final Enemy enemy;
-    private final ImageView imageView;
     private final Rectangle healthBarFill;
 
     private static final double BAR_WIDTH = 36;
     private static final double BAR_HEIGHT = 5;
     private static final double BAR_OFFSET_Y = 6;
+    private ImageView imageView;
 
     public EnemyView(Enemy enemy) {
         this.enemy = enemy;
 
-        String spritePath;
-        double size = switch (enemy.getType()) {
-            case EASY -> {
-                spritePath = "/assets/hormiga_marron.png";
-                yield 45;
-            }
-            case MEDIUM -> {
-                spritePath = "/assets/hormiga_negra.png";
-                yield 50;
-            }
-            case HARD -> {
-                spritePath = "/assets/hormiga_roja.png";
-                yield 55;
-            }
-        };
-
-        imageView = new ImageView(new Image(Objects.requireNonNull(getClass().getResourceAsStream(spritePath))));
-        imageView.setFitWidth(size);
-        imageView.setFitHeight(size);
-        imageView.setPreserveRatio(true);
+        var imageView = getImageView(enemy);
 
         Rectangle healthBarBg = new Rectangle(BAR_WIDTH, BAR_HEIGHT);
         healthBarBg.setFill(Color.DARKGRAY);
@@ -56,13 +35,36 @@ public class EnemyView extends Group {
         update();
     }
 
+    private static ImageView getImageView(Enemy enemy) {
+        Image img;
+        double size = switch (enemy.getType()) {
+            case EASY -> {
+                img = ImageManager.getEasyEnemy();
+                yield 45;
+            }
+            case MEDIUM -> {
+                img = ImageManager.getMediumEnemy();
+                yield 50;
+            }
+            case HARD -> {
+                img = ImageManager.getHardEnemy();
+                yield 55;
+            }
+        };
+        var imageView = new ImageView(img);
+        imageView.setFitWidth(size);
+        imageView.setFitHeight(size);
+        imageView.setPreserveRatio(true);
+        return imageView;
+    }
+
     public Enemy getEnemy() {
         return enemy;
     }
 
     public void update() {
-        double x = enemy.getPosition().getX() - imageView.getFitWidth() / 2;
-        double y = enemy.getPosition().getY() - imageView.getFitHeight() / 2;
+        double x = enemy.getPosition().x() - imageView.getFitWidth() / 2;
+        double y = enemy.getPosition().y() - imageView.getFitHeight() / 2;
 
         imageView.setX(x);
         imageView.setY(y);

@@ -24,8 +24,8 @@ public class PlayerBaseView extends Group {
     public PlayerBaseView(Coordinates position, int levelInt, PlayerBase base) {
         this.base = base;
 
-        double x = position.getX() - W;
-        double y = position.getY() - H / 2;
+        double x = position.x() - W;
+        double y = position.y() - H / 2;
 
         Rectangle sprite = new Rectangle(W, H);
         sprite.setX(x);
