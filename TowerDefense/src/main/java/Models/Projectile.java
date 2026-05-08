@@ -16,8 +16,8 @@ public class Projectile {
 
 
     public Projectile(Coordinates startPosition, Enemy target, int damage, int color) {
-        double startingX = startPosition.getX() - 20;
-        double startingY = startPosition.getY() - 70;
+        double startingX = startPosition.x() - 20;
+        double startingY = startPosition.y() - 70;
         this.position = new Coordinates(startingX, startingY);
         this.target = target;
         this.damage = damage;
@@ -51,11 +51,11 @@ public class Projectile {
             return;
         }
 
-        double dx = targetPos.getX() - position.getX();
-        double dy = targetPos.getY() - position.getY();
+        double dx = targetPos.x() - position.x();
+        double dy = targetPos.y() - position.y();
 
-        double newX = position.getX() + (dx / distance) * SPEED;
-        double newY = position.getY() + (dy / distance) * SPEED;
+        double newX = position.x() + (dx / distance) * SPEED;
+        double newY = position.y() + (dy / distance) * SPEED;
         position = new Coordinates(newX, newY);
 
         if (newX < 0 || newX > GAME_WIDTH || newY < 0 || newY > GAME_HEIGHT) {

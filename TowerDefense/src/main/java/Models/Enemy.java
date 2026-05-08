@@ -44,13 +44,13 @@ public class Enemy implements Damageable {
         double advance = getSpeed() * dt; // ya viene en segundos
 
         if (advance >= distance) {
-            position = new Coordinates(nextWaypoint.getX(), nextWaypoint.getY());
+            position = new Coordinates(nextWaypoint.x(), nextWaypoint.y());
             currentWaypoint++;
             if (currentWaypoint >= waypoints.size() - 1) {
                 reachBase();
             }
         } else {
-            position = position.moveTowards(nextWaypoint, advance);
+            position = position.moveTo(nextWaypoint, advance);
         }
     }
 
