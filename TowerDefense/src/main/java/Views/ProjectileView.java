@@ -16,7 +16,7 @@ public class ProjectileView extends Circle {
         if (projectile.getColor() == 0) {
             img = ImageManager.getNormalProjectile();
         } else {
-            img = ImageManager.getHardEnemy();
+            img = ImageManager.getHardProjectile();
         }
         this.setFill(new ImagePattern(img));
     }

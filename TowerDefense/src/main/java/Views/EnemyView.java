@@ -14,12 +14,11 @@ public class EnemyView extends Group {
     private static final double BAR_WIDTH = 36;
     private static final double BAR_HEIGHT = 5;
     private static final double BAR_OFFSET_Y = 6;
-    private ImageView imageView;
+    private final ImageView imageView;
 
     public EnemyView(Enemy enemy) {
         this.enemy = enemy;
-
-        var imageView = getImageView(enemy);
+        this.imageView = getImageView(enemy);
 
         Rectangle healthBarBg = new Rectangle(BAR_WIDTH, BAR_HEIGHT);
         healthBarBg.setFill(Color.DARKGRAY);

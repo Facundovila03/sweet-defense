@@ -10,10 +10,11 @@ public class Enemy implements Damageable {
     private Coordinates position;
     private final double delay;
     private int health;
-    private int maxHealth;
+    private final int maxHealth;
 
     public Enemy(EnemyType type, double delay) {
         this.health = type.getHealth();
+        this.maxHealth = type.getHealth();
         this.type = type;
         this.reachedBase = false;
         this.delay = delay;

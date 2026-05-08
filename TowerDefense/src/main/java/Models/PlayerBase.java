@@ -3,10 +3,11 @@ package Models;
 public class PlayerBase implements Damageable {
 
     private int health;
-    private int maxHealth;
+    private final int maxHealth;
 
     public PlayerBase(int health) {
-        super();
+        this.health = health;
+        this.maxHealth = health;
     }
 
     @Override
