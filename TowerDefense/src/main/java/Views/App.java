@@ -1,6 +1,6 @@
-package Classes;
+package Views;
 
-import Views.*;
+import Classes.Game;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.scene.Group;
@@ -58,7 +58,7 @@ public class App extends Application {
                 this::showTotalVictory
         );
 
-        
+
         stage.setTitle("Tower Defender - Level " + game.getCurrentLevel());
         stage.getScene().setRoot(new Group(l));
     }
