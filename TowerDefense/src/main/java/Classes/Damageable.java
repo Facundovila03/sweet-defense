@@ -1,39 +1,12 @@
 package Classes;
 
-public class Damageable {
+public interface Damageable {
 
-    private int health;
-    private boolean isAlive;
-    private final int maxHealth;
+    void takeDamage(int damage);
 
-    public Damageable(int health) {
-        this.health = health;
-        this.isAlive = true;
-        this.maxHealth = health;
-    }
+    int getHealth();
 
-    public void takeDamage(int damage) {
-        int newHealth = this.health - damage;
-        if (newHealth <= 0) {
-            this.health = 0;
-            this.isAlive = false;
-        } else {
-            this.health = newHealth;
-        }
+    boolean isNotAlive();
 
-    }
-
-    public int getHealth() {
-        return health;
-    }
-
-    public boolean isNotAlive() {
-        return !isAlive;
-    }
-
-    public void setAlive(boolean alive) {
-        isAlive = alive;
-    }
-
-    public int getMaxHealth() { return maxHealth; }
+    int getMaxHealth();
 }

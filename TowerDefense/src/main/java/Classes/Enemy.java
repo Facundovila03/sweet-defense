@@ -2,16 +2,18 @@ package Classes;
 
 import java.util.ArrayList;
 
-public class Enemy extends Damageable {
+public class Enemy implements Damageable {
 
     private final EnemyType type;
     private boolean reachedBase;
     private int currentWaypoint;
     private Coordinates position;
     private final double delay;
+    private int health;
+    private int maxHealth;
 
     public Enemy(EnemyType type, double delay) {
-        super(type.getHealth());
+        this.health = type.getHealth();
         this.type = type;
         this.reachedBase = false;
         this.delay = delay;
@@ -24,6 +26,7 @@ public class Enemy extends Damageable {
     public double getDelay() {
         return this.delay;
     }
+
 
     public void update(double dt, ArrayList<Coordinates> waypoints) {
         if (isNotAlive()) return;
@@ -57,7 +60,7 @@ public class Enemy extends Damageable {
 
     private void reachBase() {
         this.reachedBase = true;
-        setAlive(false);
+        this.health = -1;
     }
 
     public boolean hasReachedBase() {
@@ -86,5 +89,25 @@ public class Enemy extends Damageable {
 
     public int getReward() {
         return type.getReward();
+    }
+
+    @Override
+    public void takeDamage(int damage) {
+        this.health = Math.max(0, health - damage);
+    }
+
+    @Override
+    public int getHealth() {
+        return health;
+    }
+
+    @Override
+    public boolean isNotAlive() {
+        return health <= 0;
+    }
+
+    @Override
+    public int getMaxHealth() {
+        return maxHealth;
     }
 }
