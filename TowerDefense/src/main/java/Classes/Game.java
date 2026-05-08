@@ -1,5 +1,8 @@
 package Classes;
 
+import org.xml.sax.SAXException;
+
+import javax.xml.parsers.ParserConfigurationException;
 import java.io.IOException;
 import java.util.ArrayList;
 
@@ -65,7 +68,7 @@ public class Game {
     private Level createLevel(int levelInt) throws IOException {
         try {
             return LevelLoader.load("Level" + levelInt + ".xml");
-        } catch (Exception e) {
+        } catch (IOException | ParserConfigurationException | SAXException e) {
             e.printStackTrace();
             throw new IOException("Error cargando el nivel: " + e.getMessage());
         }

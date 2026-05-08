@@ -3,24 +3,27 @@ package Classes;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 import org.w3c.dom.NodeList;
+import org.xml.sax.SAXException;
 
 import javax.xml.XMLConstants;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
+import javax.xml.parsers.ParserConfigurationException;
 import javax.xml.transform.stream.StreamSource;
 import javax.xml.validation.Schema;
 import javax.xml.validation.SchemaFactory;
 import javax.xml.validation.Validator;
+import java.io.IOException;
 import java.util.ArrayList;
 
 public class LevelLoader {
 
-    public static Level load(String filename) throws Exception {
+    public static Level load(String filename) throws IOException, SAXException, ParserConfigurationException {
 
         // abrir archivo
         var inputValidation = Level.class.getResourceAsStream("/" + filename);
         var inputParser = Level.class.getResourceAsStream("/" + filename);
-        if (inputParser == null) throw new Exception("No se encontró el archivo: " + filename);
+        if (inputParser == null) throw new IOException("No se encontró el archivo: " + filename);
 
         SchemaFactory schemaFactory = SchemaFactory.newInstance(XMLConstants.W3C_XML_SCHEMA_NS_URI);
         Schema schema = schemaFactory.newSchema(LevelLoader.class.getResource("/level.xsd"));
