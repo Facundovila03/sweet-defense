@@ -1,0 +1,32 @@
+<level id="1" money="100">
+    <path>
+        <waypoint x="0" y="50"/>
+        <waypoint x="280" y="50"/>
+        <waypoint x="325" y="85"/>
+        <waypoint x="325" y="340"/>
+        <waypoint x="370" y="380"/>
+        <waypoint x="800" y="380"/>
+    </path>
+    <enemies>
+        <enemy type="HARD" delay="3.0"/>
+        <enemy type="EASY" delay="1.2"/>
+        <enemy type="EASY" delay="1.0"/>
+        <enemy type="MEDIUM" delay="2.5"/>
+        <enemy type="MEDIUM" delay="1.2"/>
+        <enemy type="MEDIUM" delay="1.2"/>
+        <enemy type="EASY" delay="0.9"/>
+        <enemy type="EASY" delay="0.9"/>
+        <enemy type="EASY" delay="0.9"/>
+        <enemy type="HARD" delay="3.5"/>
+        <enemy type="MEDIUM" delay="1.5"/>
+        <enemy type="EASY" delay="0.8"/>
+        <enemy type="HARD" delay="2.0"/>
+        <enemy type="MEDIUM" delay="1.0"/>
+    </enemies>
+    <slots>
+        <slot x="190" y="140"/>
+        <slot x="260" y="350"/>
+        <slot x="400" y="250"/>
+        <slot x="620" y="300"/>
+    </slots>
+</level>

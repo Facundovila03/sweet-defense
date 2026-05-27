@@ -1,0 +1,54 @@
+<level id="2" money="100">
+    <path>
+        <waypoint x="0" y="230"/>
+        <waypoint x="280" y="230"/>
+        <waypoint x="315" y="260"/>
+        <waypoint x="315" y="320"/>
+        <waypoint x="340" y="347"/>
+        <waypoint x="400" y="340"/>
+        <waypoint x="420" y="315"/>
+        <waypoint x="420" y="120"/>
+        <waypoint x="450" y="100"/>
+        <waypoint x="520" y="100"/>
+        <waypoint x="550" y="125"/>
+        <waypoint x="550" y="200"/>
+        <waypoint x="580" y="225"/>
+        <waypoint x="800" y="225"/>
+    </path>
+    <enemies>
+        <enemy type="MEDIUM" delay="2.8"/>
+        <enemy type="EASY" delay="0.9"/>
+        <enemy type="EASY" delay="0.8"/>
+        <enemy type="EASY" delay="0.8"/>
+        <enemy type="HARD" delay="1.8"/>
+        <enemy type="MEDIUM" delay="3.0"/>
+        <enemy type="MEDIUM" delay="1.0"/>
+        <enemy type="MEDIUM" delay="1.0"/>
+        <enemy type="MEDIUM" delay="1.0"/>
+        <enemy type="HARD" delay="2.5"/>
+        <enemy type="HARD" delay="2.0"/>
+        <enemy type="MEDIUM" delay="1.2"/>
+        <enemy type="EASY" delay="0.7"/>
+        <enemy type="MEDIUM" delay="0.9"/>
+        <enemy type="EASY" delay="2"/>
+        <enemy type="EASY" delay="2"/>
+        <enemy type="EASY" delay="2"/>
+        <enemy type="EASY" delay="2"/>
+        <enemy type="EASY" delay="2"/>
+        <enemy type="EASY" delay="2"/>
+        <enemy type="EASY" delay="2"/>
+        <enemy type="MEDIUM" delay="2"/>
+        <enemy type="MEDIUM" delay="2"/>
+        <enemy type="MEDIUM" delay="2"/>
+        <enemy type="MEDIUM" delay="2"/>
+        <enemy type="HARD" delay="2"/>
+        <enemy type="HARD" delay="2"/>
+        <enemy type="HARD" delay="2"/>
+    </enemies>
+    <slots>
+        <slot x="80" y="326"/>
+        <slot x="215" y="326"/>
+        <slot x="370" y="257"/>
+        <slot x="620" y="150"/>
+    </slots>
+</level>

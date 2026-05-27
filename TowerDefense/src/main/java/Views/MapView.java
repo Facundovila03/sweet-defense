@@ -1,0 +1,132 @@
+package Views;
+
+import Models.*;
+import javafx.scene.layout.Pane;
+import javafx.scene.paint.Color;
+import javafx.scene.shape.Polyline;
+
+import java.util.ArrayList;
+import java.util.Objects;
+import java.util.function.Consumer;
+
+public class MapView extends Pane {
+
+    private final Level level;
+
+    private final ArrayList<EnemyView> enemiesOnScreen;
+    private final ArrayList<ProjectileView> projectilesOnScreen;
+    private final ArrayList<TurretView> turretsOnScreen;
+    private final PlayerBaseView playerBaseView;
+
+    public final Polyline path;
+
+    public MapView(Level level, Consumer<Slot> onSlotClick) {
+        this.level = level;
+        this.setPrefSize(800, 430);
+        this.projectilesOnScreen = new ArrayList<>();
+        this.turretsOnScreen = new ArrayList<>();
+        this.enemiesOnScreen = new ArrayList<>();
+        double[] doubleCoordinates = toDoubleArray(level.getWaypoints());
+        this.path = new Polyline(doubleCoordinates);
+        path.setStroke(Color.TRANSPARENT);
+        this.getChildren().add(path);
+        String backgroundPath = Objects.requireNonNull(getClass().getResource("/assets/fondo" + level.getLevelInt() + ".png")).toExternalForm();
+        this.setStyle("-fx-background-image: url('" + backgroundPath + "'); -fx-background-size: cover;");
+        loadSlots(onSlotClick);
+        playerBaseView = new PlayerBaseView(level.getWaypoints().getLast(), level.getLevelInt(), level.getBase());
+        this.getChildren().add(playerBaseView);
+    }
+
+    private void loadSlots(Consumer<Slot> onSlotClick) {
+        for (Slot s : this.level.getSlots()) {
+            var sv = new SlotView(s);
+            sv.setOnMouseClicked(_ -> onSlotClick.accept(s));
+            getChildren().add(sv);
+        }
+    }
+
+    private double[] toDoubleArray(ArrayList<Coordinates> waypoints) {
+        double[] res = new double[waypoints.size() * 2];
+        for (int i = 0; i < waypoints.size(); i++) {
+            res[i * 2] = waypoints.get(i).x();
+            res[i * 2 + 1] = waypoints.get(i).y();
+        }
+        return res;
+    }
+
+    public void update() {
+        handleEnemyUpdate();
+        handleProjectileUpdate();
+        playerBaseView.update();
+        playerBaseView.toFront();
+    }
+
+    public void handleTurretUpdate(Slot slot) {
+        turretsOnScreen.removeIf(tv -> {
+            if (tv.getTurret() == slot.getTurret()) {
+                getChildren().remove(tv);
+                return true;
+            }
+            return false;
+        });
+        TurretView tv = new TurretView(slot.getTurret());
+        SoundManager.playTurretPlacement();
+        turretsOnScreen.add(tv);
+        getChildren().add(tv);
+    }
+
+    private void handleEnemyUpdate() {
+        var activeEnemies = level.getActiveEnemies();
+        if (enemiesOnScreen.size() < activeEnemies.size()) {
+            Enemy nuevo = activeEnemies.getLast();
+            EnemyView ev = new EnemyView(nuevo);
+            enemiesOnScreen.add(ev);
+            SoundManager.playEnemySpawn();
+            this.getChildren().add(ev);
+        }
+        enemiesOnScreen.removeIf(ev -> {
+            if (ev.getEnemy().isNotAlive()) {
+                getChildren().remove(ev);
+                if (!ev.getEnemy().hasReachedBase()) {
+                    SoundManager.playEnemyDeath();
+                }
+                return true;
+            }
+            return false;
+        });
+
+        for (EnemyView ev : enemiesOnScreen) {
+            ev.update();
+        }
+    }
+
+    private void handleProjectileUpdate() {
+        for (Slot s : level.getSlots()) {
+            if (!s.isOccupied()) continue;
+            for (Projectile p : s.getTurret().getProjectiles()) {
+                boolean found = false;
+                for (ProjectileView pv : projectilesOnScreen) {
+                    if (pv.getProjectile() == p) {
+                        found = true;
+                        break;
+                    }
+                }
+                if (!found) {
+                    var pv = new ProjectileView(p);
+                    projectilesOnScreen.add(pv);
+                    getChildren().add(pv);
+                }
+            }
+        }
+        projectilesOnScreen.removeIf(pv -> {
+            if (pv.getProjectile().isNotActive()) {
+                getChildren().remove(pv);
+                return true;
+            }
+            return false;
+        });
+        for (ProjectileView pv : projectilesOnScreen) {
+            pv.update();
+        }
+    }
+}
